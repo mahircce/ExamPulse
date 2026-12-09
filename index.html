@@ -2325,7 +2325,11 @@
       isLoadingReviews = true;
       renderRatings();
       try {
-        const res = await fetch(GOOGLE_SHEETS_API_URL, { method: 'GET' });
+        const sep = GOOGLE_SHEETS_API_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${GOOGLE_SHEETS_API_URL}${sep}t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow'
+        });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (Array.isArray(data.reviews)) {
@@ -2333,8 +2337,8 @@
             (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
           );
         }
-      } catch (_) {
-        // Keep existing reviews on transient error
+      } catch (err) {
+        console.warn('ExamPulse reviews fetch error:', err);
       } finally {
         isLoadingReviews = false;
         renderRatings();
@@ -2368,16 +2372,16 @@
       };
 
       try {
-        // Use text/plain to avoid CORS preflight with Google Apps Script
-        const res = await fetch(GOOGLE_SHEETS_API_URL, {
+        // Google Apps Script 302-redirects POST responses across origins;
+        // mode: 'no-cors' with text/plain reliably delivers JSON to doPost(e) without CORS errors.
+        await fetch(GOOGLE_SHEETS_API_URL, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const result = await res.json();
 
-        const created = result.review || {
+        const created = {
           id: `r_${Date.now()}`,
           author: payload.author,
           rating: payload.rating,
@@ -2393,7 +2397,11 @@
         updateStarLabel(0);
         renderRatings();
         showToast(translations[currentLang].toast_review_saved);
-      } catch (_) {
+
+        // Sync fresh list from Google Sheet shortly after write completes
+        setTimeout(fetchSheetReviews, 1500);
+      } catch (err) {
+        console.warn('ExamPulse review submit error:', err);
         showToast(translations[currentLang].toast_review_error);
       } finally {
         isSubmittingReview = false;
