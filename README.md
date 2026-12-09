@@ -75,12 +75,12 @@
 
 | Routine Home & Countdown | Upload & Offline Photo OCR |
 | :---: | :---: |
-| <img src="public/assets/aistudio/screenshot_2_e7ad5c76.png" alt="ExamPulse Home Screen" width="260" /> | <img src="public/assets/aistudio/screenshot_4_1d579d05.png" alt="ExamPulse Upload & OCR Screen" width="260" /> |
+| <img src="public/assets/ss/screenshot_2_e7ad5c76.png" alt="ExamPulse Home Screen" width="260" /> | <img src="public/assets/ss/screenshot_4_1d579d05.png" alt="ExamPulse Upload & OCR Screen" width="260" /> |
 | *Next exam countdown hero card, filters (Upcoming / All / Done), and quick schedule actions* | *Scan routine photos offline with ML Kit OCR, import CSV/TXT files, or paste routine text* |
 
 | Add / Edit Exam Details | Alarms, Sound & Language Settings |
 | :---: | :---: |
-| <img src="public/assets/aistudio/screenshot_3_3e2a2e69.png" alt="ExamPulse Add and Edit Exam Sheet" width="260" /> | <img src="public/assets/aistudio/screenshot_1_f105ef40.png" alt="ExamPulse Alarms and Settings Screen" width="260" /> |
+| <img src="public/assets/ss/screenshot_3_3e2a2e69.png" alt="ExamPulse Add and Edit Exam Sheet" width="260" /> | <img src="public/assets/ss/screenshot_1_f105ef40.png" alt="ExamPulse Alarms and Settings Screen" width="260" /> |
 | *Customize subject, course code, room, checklist notes, night-before & morning alarm times* | *Switch Bangla/English instantly, pick system ringtone or MP3 audio, vibration & snooze* |
 
 </div>
