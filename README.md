@@ -8,7 +8,7 @@
 *পরীক্ষার রুটিন ম্যানেজার — আগের রাতে নোটিফিকেশন এবং পরীক্ষার দিন সকালে এলার্ম (সম্পূর্ণ অফলাইন)*
 
 <p>
-  <a href="https://github.com/mahircce/ExamPulse/releases/latest">
+  <a href="https://github.com/mahircce/ExamPulse/releases/download/v1.0.0/ExamPulse.v1.0.0.apk">
     <img src="https://img.shields.io/badge/Download-Latest%20APK-2EA043?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
   </a>
   <a href="https://github.com/mahircce/ExamPulse/releases">
