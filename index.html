@@ -1577,12 +1577,15 @@
         <div class="card" id="ratings">
           <div class="section-header" style="margin-bottom: 4px;">
             <h2 class="section-title" data-i18n="sec_ratings">Ratings &amp; reviews</h2>
-            <span class="badge badge-green" id="syncStatusBadge" data-i18n="sync_live">Live Reviews</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-green" id="syncStatusBadge" data-i18n="sync_live">Live Reviews</span>
+              <button class="icon-circle" id="refreshReviewsBtn" type="button" aria-label="Refresh reviews" title="Refresh">↻</button>
+            </div>
           </div>
 
           <div class="rating-overview">
             <div class="rating-big">
-              <div class="rating-score" id="avgScore">0.0</div>
+              <div class="rating-score" id="avgScore">—</div>
               <div class="rating-stars-display" id="avgStars">☆☆☆☆☆</div>
               <div class="rating-count" id="totalReviewsText">0 reviews</div>
             </div>
@@ -1625,13 +1628,9 @@
                 data-i18n-placeholder="ph_review"
               ></textarea>
               <div class="review-actions">
-                <button class="btn-rate-submit" type="submit">
+                <button class="btn-rate-submit" id="submitReviewBtn" type="submit">
                   <span>★</span>
-                  <span data-i18n="btn_submit_review">Submit Rating</span>
-                </button>
-                <button class="btn-public-gh" id="publishGitHubBtn" type="button">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 22.1 24 17.6 24 12.3 24 5.67 18.63 0.3 12 0.3z"/></svg>
-                  <span data-i18n="btn_public_gh">Post Publicly on GitHub</span>
+                  <span id="submitReviewText" data-i18n="btn_submit_review">Submit Rating</span>
                 </button>
               </div>
             </form>
@@ -1871,20 +1870,22 @@
         toast_copied: 'Download link copied to clipboard!',
         sec_ratings: 'Ratings & reviews',
         sync_live: 'Live Reviews',
+        sync_loading: 'Loading...',
+        sync_setup: 'Setup Needed',
         rate_title: 'Rate this app',
-        rate_sub: 'Tell other students what you think about ExamPulse',
+        rate_sub: 'Everyone can see your rating live — no login required',
         ph_name: 'Your name (optional)',
         ph_review: 'Write a short review about ExamPulse...',
         btn_submit_review: 'Submit Rating',
-        btn_public_gh: 'Post Publicly on GitHub',
+        btn_submitting: 'Submitting...',
         reviews_empty: 'No reviews yet — tap a star above to leave the first rating!',
+        reviews_loading: 'Loading live reviews...',
+        reviews_setup_hint: 'Connect your Google Sheets Apps Script URL in index.html so ratings sync live for everyone.',
         toast_pick_star: 'Please select 1 to 5 stars first.',
-        toast_review_saved: 'Thank you! Your rating has been saved.',
-        toast_review_deleted: 'Your review was removed.',
-        toast_gh_open: 'Opening GitHub to post your public review...',
-        badge_public: 'Public',
-        badge_yours: 'Your review',
-        btn_delete: 'Delete',
+        toast_review_saved: 'Thank you! Your rating is now live for everyone.',
+        toast_review_error: 'Could not submit rating. Please try again.',
+        toast_setup_missing: 'Please paste your Google Apps Script Web App URL inside index.html first.',
+        badge_public: 'Verified Review',
         default_student: 'Student',
         rate_now: 'Rate Now',
         review_word_one: 'review',
@@ -1960,20 +1961,22 @@
         toast_copied: 'ডাউনলোড লিংক কপি হয়েছে!',
         sec_ratings: 'রেটিং ও রিভিউ',
         sync_live: 'লাইভ রিভিউ',
+        sync_loading: 'লোড হচ্ছে...',
+        sync_setup: 'সেটআপ বাকি',
         rate_title: 'অ্যাপটিকে রেটিং দিন',
-        rate_sub: 'ExamPulse সম্পর্কে আপনার অভিজ্ঞতা অন্য শিক্ষার্থীদের জানান',
+        rate_sub: 'কোনো লগইন ছাড়াই আপনার রেটিং সবাই লাইভ দেখতে পাবে',
         ph_name: 'আপনার নাম (ঐচ্ছিক)',
         ph_review: 'অ্যাপটি কেমন লাগল ছোট্ট করে লিখুন...',
         btn_submit_review: 'রেটিং সাবমিট করুন',
-        btn_public_gh: 'গিটহাবে পাবলিক পোস্ট করুন',
+        btn_submitting: 'সাবমিট হচ্ছে...',
         reviews_empty: 'এখনো কোনো রিভিউ নেই — উপরের স্টারে ট্যাপ করে প্রথম রেটিংটি দিন!',
+        reviews_loading: 'লাইভ রিভিউ লোড হচ্ছে...',
+        reviews_setup_hint: 'সবার কাছে লাইভ রেটিং দেখাতে index.html-এ আপনার Google Apps Script লিংকটি বসান।',
         toast_pick_star: 'আগে ১ থেকে ৫ এর মধ্যে একটি স্টার সিলেক্ট করুন।',
-        toast_review_saved: 'ধন্যবাদ! আপনার রেটিং যুক্ত হয়েছে।',
-        toast_review_deleted: 'আপনার রিভিউটি মুছে ফেলা হয়েছে।',
-        toast_gh_open: 'সবার দেখার জন্য গিটহাব রিভিউ পেজ খোলা হচ্ছে...',
-        badge_public: 'পাবলিক',
-        badge_yours: 'আপনার রিভিউ',
-        btn_delete: 'মুছুন',
+        toast_review_saved: 'ধন্যবাদ! আপনার রেটিং এখন সবাই দেখতে পাবে।',
+        toast_review_error: 'রেটিং সাবমিট করা যায়নি। আবার চেষ্টা করুন।',
+        toast_setup_missing: 'আগে index.html-এ আপনার Google Apps Script Web App URL বসান।',
+        badge_public: 'পাবলিক রিভিউ',
         default_student: 'শিক্ষার্থী',
         rate_now: 'রেটিং দিন',
         review_word_one: 'টি রিভিউ',
@@ -2115,35 +2118,32 @@
     });
 
     // =========================================================
-    // Interactive Ratings & Reviews (Local + Live GitHub Public)
+    // Live Global Ratings & Reviews via Google Sheets Apps Script
     // =========================================================
-    const LOCAL_REVIEWS_KEY = 'exampulse_user_reviews_v1';
-    const GITHUB_REPO = 'mahircce/ExamPulse';
+    // 
+    const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyu3PabagGfeZ5-l3t-hMkZzgQj0XsGWss8I9_IgF-JPVL9fa5kGAE4KsUYNa9-3yDZVw/exec';
+
     const starBtns = Array.from(document.querySelectorAll('.star-btn'));
     const starLabelEl = document.getElementById('starLabel');
     const reviewForm = document.getElementById('reviewForm');
     const reviewerNameInput = document.getElementById('reviewerName');
     const reviewTextInput = document.getElementById('reviewText');
-    const publishGitHubBtn = document.getElementById('publishGitHubBtn');
+    const submitReviewBtn = document.getElementById('submitReviewBtn');
+    const submitReviewText = document.getElementById('submitReviewText');
+    const refreshReviewsBtn = document.getElementById('refreshReviewsBtn');
+    const syncStatusBadge = document.getElementById('syncStatusBadge');
     const reviewsListEl = document.getElementById('reviewsList');
 
     let selectedRating = 0;
-    let publicReviews = [];
+    let reviews = [];
+    let isLoadingReviews = false;
+    let isSubmittingReview = false;
 
-    function loadLocalReviews() {
-      try {
-        const raw = localStorage.getItem(LOCAL_REVIEWS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveLocalReviews(items) {
-      try {
-        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(items));
-      } catch (_) {}
+    function isSheetsConfigured() {
+      return (
+        typeof GOOGLE_SHEETS_API_URL === 'string' &&
+        GOOGLE_SHEETS_API_URL.startsWith('https://script.google.com/')
+      );
     }
 
     function updateStarButtons(highlightCount) {
@@ -2193,21 +2193,13 @@
       }
     }
 
-    function getAllReviews() {
-      const local = loadLocalReviews().map((r) => ({ ...r, source: 'local' }));
-      const combined = [...local, ...publicReviews];
-      combined.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-      return combined;
-    }
-
     function renderRatings() {
       const t = translations[currentLang];
-      const all = getAllReviews();
-      const total = all.length;
+      const total = reviews.length;
       const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       let sum = 0;
 
-      all.forEach((r) => {
+      reviews.forEach((r) => {
         const s = Math.max(1, Math.min(5, Number(r.rating) || 5));
         counts[s] += 1;
         sum += s;
@@ -2220,12 +2212,18 @@
       const reviewWord = total === 1 ? t.review_word_one : t.review_word_many;
       document.getElementById('totalReviewsText').textContent = `${total} ${reviewWord}`;
 
-      // Sync hero metric badge
       document.getElementById('heroRatingVal').textContent = total > 0 ? avg.toFixed(1) : 'New';
       document.getElementById('heroRatingLabel').textContent =
         total > 0 ? `${total} ${reviewWord}` : t.rate_now;
 
-      // Update distribution bars
+      if (!isSheetsConfigured()) {
+        syncStatusBadge.textContent = t.sync_setup;
+      } else if (isLoadingReviews) {
+        syncStatusBadge.textContent = t.sync_loading;
+      } else {
+        syncStatusBadge.textContent = t.sync_live;
+      }
+
       for (let star = 1; star <= 5; star++) {
         const pct = total > 0 ? (counts[star] / total) * 100 : 0;
         const fill = document.querySelector(`.bar-fill[data-star="${star}"]`);
@@ -2234,8 +2232,24 @@
         if (cnt) cnt.textContent = String(counts[star]);
       }
 
-      // Render reviews safely using DOM nodes (XSS-safe)
       reviewsListEl.textContent = '';
+
+      if (!isSheetsConfigured()) {
+        const hint = document.createElement('div');
+        hint.className = 'reviews-empty';
+        hint.textContent = t.reviews_setup_hint;
+        reviewsListEl.appendChild(hint);
+        return;
+      }
+
+      if (isLoadingReviews && total === 0) {
+        const loading = document.createElement('div');
+        loading.className = 'reviews-empty';
+        loading.textContent = t.reviews_loading;
+        reviewsListEl.appendChild(loading);
+        return;
+      }
+
       if (total === 0) {
         const empty = document.createElement('div');
         empty.className = 'reviews-empty';
@@ -2244,7 +2258,7 @@
         return;
       }
 
-      all.forEach((item) => {
+      reviews.forEach((item) => {
         const card = document.createElement('article');
         card.className = 'review-item';
 
@@ -2269,7 +2283,7 @@
 
         const badge = document.createElement('span');
         badge.className = 'review-source';
-        badge.textContent = item.source === 'github' ? t.badge_public : t.badge_yours;
+        badge.textContent = t.badge_public;
         nameRow.appendChild(badge);
 
         const metaRow = document.createElement('div');
@@ -2290,21 +2304,6 @@
         authorWrap.appendChild(avatar);
         authorWrap.appendChild(nameCol);
         head.appendChild(authorWrap);
-
-        if (item.source === 'local') {
-          const delBtn = document.createElement('button');
-          delBtn.type = 'button';
-          delBtn.className = 'review-del-btn';
-          delBtn.textContent = t.btn_delete;
-          delBtn.addEventListener('click', () => {
-            const next = loadLocalReviews().filter((r) => r.id !== item.id);
-            saveLocalReviews(next);
-            renderRatings();
-            showToast(translations[currentLang].toast_review_deleted);
-          });
-          head.appendChild(delBtn);
-        }
-
         card.appendChild(head);
 
         if (item.comment && item.comment.trim()) {
@@ -2318,92 +2317,93 @@
       });
     }
 
-    reviewForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (selectedRating < 1 || selectedRating > 5) {
-        showToast(translations[currentLang].toast_pick_star);
-        return;
-      }
-      const author = reviewerNameInput.value.trim() || translations[currentLang].default_student;
-      const comment = reviewTextInput.value.trim();
-      const entry = {
-        id: `local_${Date.now()}`,
-        author,
-        rating: selectedRating,
-        comment,
-        createdAt: new Date().toISOString()
-      };
-      const existing = loadLocalReviews();
-      existing.unshift(entry);
-      saveLocalReviews(existing);
-
-      reviewerNameInput.value = '';
-      reviewTextInput.value = '';
-      selectedRating = 0;
-      updateStarButtons(0);
-      updateStarLabel(0);
-      renderRatings();
-      showToast(translations[currentLang].toast_review_saved);
-    });
-
-    publishGitHubBtn.addEventListener('click', () => {
-      if (selectedRating < 1 || selectedRating > 5) {
-        showToast(translations[currentLang].toast_pick_star);
-        return;
-      }
-      const author = reviewerNameInput.value.trim() || 'Student';
-      const comment = reviewTextInput.value.trim() || 'Great offline exam routine app!';
-      const title = `[${selectedRating}★] Review by ${author}`;
-      const body = `**Rating:** ${'★'.repeat(selectedRating)}${'☆'.repeat(5 - selectedRating)} (${selectedRating}/5)\n\n${comment}`;
-      const url = `https://github.com/${GITHUB_REPO}/issues/new?labels=review&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-      showToast(translations[currentLang].toast_gh_open);
-      window.open(url, '_blank', 'noopener,noreferrer');
-    });
-
-    function parseRatingFromIssue(issue) {
-      const text = `${issue.title || ''} ${issue.body || ''}`;
-      const m1 = text.match(/\[([1-5])\s*[★*]/);
-      if (m1) return Number(m1[1]);
-      const m2 = text.match(/\b([1-5])\s*\/\s*5\b/);
-      if (m2) return Number(m2[1]);
-      const starCount = (issue.title || '').match(/★/g);
-      if (starCount && starCount.length >= 1 && starCount.length <= 5) return starCount.length;
-      return 5;
-    }
-
-    function cleanIssueBody(body) {
-      return (body || '')
-        .replace(/\*\*Rating:\*\*[^\n]*/i, '')
-        .trim();
-    }
-
-    async function fetchPublicGitHubReviews() {
-      try {
-        const res = await fetch(
-          `https://api.github.com/repos/${GITHUB_REPO}/issues?labels=review&state=open&per_page=50`,
-          { headers: { Accept: 'application/vnd.github+json' } }
-        );
-        if (!res.ok) return;
-        const issues = await res.json();
-        if (!Array.isArray(issues)) return;
-        publicReviews = issues
-          .filter((i) => !i.pull_request)
-          .map((i) => ({
-            id: `gh_${i.id}`,
-            author: (i.user && i.user.login) || 'GitHub User',
-            rating: parseRatingFromIssue(i),
-            comment: cleanIssueBody(i.body),
-            createdAt: i.created_at,
-            source: 'github'
-          }));
+    async function fetchSheetReviews() {
+      if (!isSheetsConfigured()) {
         renderRatings();
+        return;
+      }
+      isLoadingReviews = true;
+      renderRatings();
+      try {
+        const res = await fetch(GOOGLE_SHEETS_API_URL, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (Array.isArray(data.reviews)) {
+          reviews = data.reviews.sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        }
       } catch (_) {
-        // Offline or rate-limited; local ratings still work seamlessly
+        // Keep existing reviews on transient error
+      } finally {
+        isLoadingReviews = false;
+        renderRatings();
       }
     }
 
-    renderRatings();
-    fetchPublicGitHubReviews();
+    refreshReviewsBtn.addEventListener('click', fetchSheetReviews);
+
+    reviewForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isSubmittingReview) return;
+
+      if (!isSheetsConfigured()) {
+        showToast(translations[currentLang].toast_setup_missing);
+        return;
+      }
+      if (selectedRating < 1 || selectedRating > 5) {
+        showToast(translations[currentLang].toast_pick_star);
+        return;
+      }
+
+      isSubmittingReview = true;
+      submitReviewBtn.disabled = true;
+      submitReviewBtn.style.opacity = '0.7';
+      submitReviewText.textContent = translations[currentLang].btn_submitting;
+
+      const payload = {
+        author: reviewerNameInput.value.trim() || translations[currentLang].default_student,
+        rating: selectedRating,
+        comment: reviewTextInput.value.trim()
+      };
+
+      try {
+        // Use text/plain to avoid CORS preflight with Google Apps Script
+        const res = await fetch(GOOGLE_SHEETS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const result = await res.json();
+
+        const created = result.review || {
+          id: `r_${Date.now()}`,
+          author: payload.author,
+          rating: payload.rating,
+          comment: payload.comment,
+          createdAt: new Date().toISOString()
+        };
+
+        reviews.unshift(created);
+        reviewerNameInput.value = '';
+        reviewTextInput.value = '';
+        selectedRating = 0;
+        updateStarButtons(0);
+        updateStarLabel(0);
+        renderRatings();
+        showToast(translations[currentLang].toast_review_saved);
+      } catch (_) {
+        showToast(translations[currentLang].toast_review_error);
+      } finally {
+        isSubmittingReview = false;
+        submitReviewBtn.disabled = false;
+        submitReviewBtn.style.opacity = '';
+        submitReviewText.textContent = translations[currentLang].btn_submit_review;
+      }
+    });
+
+    fetchSheetReviews();
   </script>
 </body>
 </html>
