@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamPulse — Download Android App | Offline Exam Routine & Alarm</title>
+  <meta name="description" content="Download ExamPulse for Android — 100% offline exam routine manager with night-before notifications, exam-morning custom alarms, offline photo OCR, and Bangla/English support." />
+  <meta property="og:title" content="ExamPulse — Offline Exam Routine & Smart Alarm" />
+  <meta property="og:description" content="100% Offline Android exam routine manager with night-before reminders, custom morning alarms, photo OCR scanner, and bilingual (বাংলা + English) UI." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="app/src/main/res/drawable/exam_icon_fg_1796794951282.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #121826;
+      --surface: #161e2e;
+      --surface-hover: #1d273b;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f6fc;
+      --text-secondary: #9aa7bd;
+      --text-muted: #70809a;
+      --accent: #00c875;
+      --accent-hover: #00e084;
+      --accent-soft: rgba(0, 200, 117, 0.14);
+      --brand: #7c5cff;
+      --brand-soft: rgba(124, 92, 255, 0.16);
+      --amber: #f59e0b;
+      --shadow-lg: 0 22px 60px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.28);
+      --glass: rgba(11, 15, 23, 0.78);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --bg-elevated: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #f0f4fa;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #01875f;
+      --accent-hover: #01704e;
+      --accent-soft: rgba(1, 135, 95, 0.11);
+      --brand: #6344f5;
+      --brand-soft: rgba(99, 68, 245, 0.11);
+      --amber: #d97706;
+      --shadow-lg: 0 18px 48px rgba(15, 23, 42, 0.1);
+      --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.07);
+      --glass: rgba(246, 248, 252, 0.84);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(640px 420px at 14% -4%, rgba(124, 92, 255, 0.18), transparent 62%),
+        radial-gradient(560px 380px at 88% 8%, rgba(0, 200, 117, 0.12), transparent 60%);
+    }
+
+    [data-theme="light"] .bg-glow {
+      background:
+        radial-gradient(640px 420px at 14% -4%, rgba(99, 68, 245, 0.11), transparent 62%),
+        radial-gradient(560px 380px at 88% 8%, rgba(1, 135, 95, 0.09), transparent 60%);
+    }
+
+    /* Sticky App Store Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--glass);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mini img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+
+    .store-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--brand);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.97);
+    }
+
+    .nav-get-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-get-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    /* Hero App Listing Header */
+    .hero-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 26px;
+    }
+
+    .app-icon-wrap {
+      flex-shrink: 0;
+      width: 124px;
+      height: 124px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #5e43f3, #00c875);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--border-strong);
+      position: relative;
+    }
+
+    .app-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-green {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-purple {
+      background: var(--brand-soft);
+      color: #a993ff;
+    }
+
+    [data-theme="light"] .badge-purple {
+      color: var(--brand);
+    }
+
+    .app-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 6px;
+    }
+
+    .app-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+      max-width: 620px;
+    }
+
+    .dev-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .dev-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dev-link:hover {
+      text-decoration: underline;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #00a86b);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(0, 200, 117, 0.3);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 200, 117, 0.4);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    .apk-meta-note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .apk-meta-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+    }
+
+    /* App Store Metrics Strip */
+    .metrics-strip {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .metric-item {
+      text-align: center;
+      padding: 6px 10px;
+      position: relative;
+    }
+
+    .metric-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .metric-val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .metric-val .star {
+      color: var(--amber);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Screenshot Carousel (App Store Showcase) */
+    .carousel-wrap {
+      position: relative;
+    }
+
+    .screenshots-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 6px 4px 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .screenshots-track::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .screenshots-track::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+
+    .shot-card {
+      flex: 0 0 236px;
+      scroll-snap-align: start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 10px;
+      cursor: zoom-in;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-md);
+    }
+
+    .shot-frame {
+      border-radius: 15px;
+      overflow: hidden;
+      background: #0d111a;
+      aspect-ratio: 9 / 19.5;
+      border: 1px solid var(--border);
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot-caption {
+      padding: 10px 6px 4px;
+      text-align: center;
+    }
+
+    .shot-caption strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .shot-caption span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-circle:hover {
+      background: var(--surface-hover);
+      border-color: var(--brand);
+    }
+
+    /* Two-column Store Details Layout */
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+
+    .about-text p + p {
+      margin-top: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .feature-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .feature-box:hover {
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--brand-soft);
+      color: #a993ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    [data-theme="light"] .feature-icon {
+      color: var(--brand);
+    }
+
+    .feature-box h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .feature-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+    }
+
+    /* Play Store Data Safety Box */
+    .safety-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .safety-icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .safety-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    /* Install Steps */
+    .steps-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-text {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .step-text strong {
+      color: var(--text);
+    }
+
+    /* Info Table */
+    .info-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .info-row span:last-child {
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    /* Developer Card */
+    .dev-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .dev-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .dev-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--brand), var(--accent));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dev-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 14, 0.9);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-height: 80vh;
+      max-width: 100%;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .lightbox-prev { left: 16px; }
+    .lightbox-next { right: 16px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .store-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 16px;
+      }
+      .metric-item:nth-child(3)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 22px 18px;
+      }
+      .hero-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+      .app-icon-wrap {
+        width: 92px;
+        height: 92px;
+        border-radius: 22px;
+      }
+      .cta-row {
+        width: 100%;
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      .btn-secondary {
+        flex: 1;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-get-btn span {
+        display: none;
+      }
+      .store-pill {
+        display: none;
+      }
+      .shot-card {
+        flex: 0 0 205px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Sticky App Store Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-mini">
+        <img
+          src="app/src/main/res/drawable/exam_icon_fg_1796794951282.jpg"
+          alt="ExamPulse Icon"
+          onerror="this.style.display='none'"
+        />
+        <span>ExamPulse</span>
+        <span class="store-pill" data-i18n="store_pill">Android Store</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button class="chip-btn" id="langToggle" type="button" aria-label="Switch Language">
+          🌐 <span id="langLabel">বাংলা</span>
+        </button>
+        <button class="chip-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+        <a
+          class="nav-get-btn"
+          href="https://github.com/mahircce/ExamPulse/releases/download/v1.0.0/ExamPulse.v1.0.0.apk"
+          download
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="nav_get">Install APK</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- App Store Hero Listing -->
+    <section class="hero-card" aria-label="ExamPulse App Overview">
+      <div class="hero-top">
+        <div class="app-icon-wrap">
+          <img
+            src="app/src/main/res/drawable/exam_icon_fg_1796794951282.jpg"
+            alt="ExamPulse App Icon"
+            onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;font-weight:800;color:#fff\'>EP</div>'"
+          />
+        </div>
+
+        <div class="hero-info">
+          <div class="hero-badges">
+            <span class="badge badge-green">● <span data-i18n="badge_offline">100% Offline</span></span>
+            <span class="badge badge-purple" data-i18n="badge_bilingual">বাংলা &amp; English</span>
+            <span class="badge badge-purple">v1.0.0</span>
+          </div>
+
+          <h1 class="app-title">ExamPulse</h1>
+          <p class="app-subtitle" data-i18n="hero_subtitle">
+            Offline Exam Routine Manager, Night-Before Reminder &amp; Exam-Morning Smart Alarm for Students.
+          </p>
+
+          <div class="dev-line">
+            <a class="dev-link" href="https://bio.link/thmahir" target="_blank" rel="noopener noreferrer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 4.4L18.5 4.1L19.9 7.5L23 9.7L22.2 13.3L23 16.9L19.9 19.1L18.5 22.5L14.8 22.2L12 24.6L9.2 22.2L5.5 22.5L4.1 19.1L1 16.9L1.8 13.3L1 9.7L4.1 7.5L5.5 4.1L9.2 4.4L12 2ZM10.8 16.6L17.4 10L16 8.6L10.8 13.8L8.2 11.2L6.8 12.6L10.8 16.6Z"/></svg>
+              T H Mahir
+            </a>
+            <span>•</span>
+            <span data-i18n="free_no_ads">Free • No Ads • No Account Needed</span>
+          </div>
+
+          <div class="cta-row">
+            <a
+              class="btn-primary"
+              id="mainDownloadBtn"
+              href="https://github.com/mahircce/ExamPulse/releases/download/v1.0.0/ExamPulse.v1.0.0.apk"
+              download
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="cta_download">Download APK (v1.0.0)</span>
+            </a>
+
+            <button class="btn-secondary" id="shareBtn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <span data-i18n="cta_share">Share</span>
+            </button>
+
+            <a
+              class="btn-secondary"
+              href="https://github.com/mahircce/ExamPulse"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 22.1 24 17.6 24 12.3 24 5.67 18.63 0.3 12 0.3z"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+
+          <div class="apk-meta-note">
+            <span data-i18n="direct_release">Direct GitHub Release APK:</span>
+            <code>ExamPulse.v1.0.0.apk</code>
+            <span>•</span>
+            <span data-i18n="android_req">Android 7.0+ (API 24)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Metrics Bar -->
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="metric-val">5.0 <span class="star">★</span></div>
+          <div class="metric-label" data-i18n="m_rating">Student Choice</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">100%</div>
+          <div class="metric-label" data-i18n="m_offline">Offline Ready</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">OCR</div>
+          <div class="metric-label" data-i18n="m_ocr">Photo Scanner</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">BN / EN</div>
+          <div class="metric-label" data-i18n="m_lang">Bilingual UI</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">0 Ads</div>
+          <div class="metric-label" data-i18n="m_privacy">Privacy First</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Store Screenshot Gallery -->
+    <section class="section" id="screenshots">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" data-i18n="sec_screenshots">Preview Screenshots</h2>
+          <p class="section-hint" data-i18n="sec_screenshots_hint">Tap any screen to inspect full-size</p>
+        </div>
+        <div class="carousel-controls">
+          <button class="icon-circle" id="scrollLeft" type="button" aria-label="Scroll left">‹</button>
+          <button class="icon-circle" id="scrollRight" type="button" aria-label="Scroll right">›</button>
+        </div>
+      </div>
+
+      <div class="carousel-wrap">
+        <div class="screenshots-track" id="shotsTrack">
+          <article class="shot-card" data-index="0" tabindex="0">
+            <div class="shot-frame">
+              <img
+                src="public/assets/ss/screenshot_2_e7ad5c76.png"
+                data-fallback="public/assets/aistudio/screenshot_2_e7ad5c76.png"
+                alt="ExamPulse Home Routine and Countdown"
+                loading="lazy"
+              />
+            </div>
+            <div class="shot-caption">
+              <strong data-i18n="shot1_title">Routine &amp; Countdown</strong>
+              <span data-i18n="shot1_sub">Next exam hero card &amp; filters</span>
+            </div>
+          </article>
+
+          <article class="shot-card" data-index="1" tabindex="0">
+            <div class="shot-frame">
+              <img
+                src="public/assets/ss/screenshot_4_1d579d05.png"
+                data-fallback="public/assets/aistudio/screenshot_4_1d579d05.png"
+                alt="ExamPulse Upload and Offline Photo OCR"
+                loading="lazy"
+              />
+            </div>
+            <div class="shot-caption">
+              <strong data-i18n="shot2_title">Offline Photo OCR</strong>
+              <span data-i18n="shot2_sub">Scan photos, CSV/TXT &amp; paste</span>
+            </div>
+          </article>
+
+          <article class="shot-card" data-index="2" tabindex="0">
+            <div class="shot-frame">
+              <img
+                src="public/assets/ss/screenshot_3_3e2a2e69.png"
+                data-fallback="public/assets/aistudio/screenshot_3_3e2a2e69.png"
+                alt="ExamPulse Edit Exam Details"
+                loading="lazy"
+              />
+            </div>
+            <div class="shot-caption">
+              <strong data-i18n="shot3_title">Smart Exam Editor</strong>
+              <span data-i18n="shot3_sub">Custom night &amp; morning alerts</span>
+            </div>
+          </article>
+
+          <article class="shot-card" data-index="3" tabindex="0">
+            <div class="shot-frame">
+              <img
+                src="public/assets/ss/screenshot_1_f105ef40.png"
+                data-fallback="public/assets/aistudio/screenshot_1_f105ef40.png"
+                alt="ExamPulse Alarm Sound, Vibration & Language Settings"
+                loading="lazy"
+              />
+            </div>
+            <div class="shot-caption">
+              <strong data-i18n="shot4_title">Alarms &amp; Language</strong>
+              <span data-i18n="shot4_sub">MP3 sound, vibration &amp; বাংলা/EN</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main App Store Details Grid -->
+    <section class="section store-grid">
+      <!-- Left Column: About + Features + What's New -->
+      <div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="sec_about">About this app</h2>
+          <div class="about-text" style="margin-top: 12px;">
+            <p data-i18n="about_p1">
+              Never miss an exam or oversleep on exam morning again. ExamPulse lets students upload or scan their exam routine completely offline—then automatically notifies you the night before with full details and wakes you up on exam morning with a loud, customizable alarm and vibration.
+            </p>
+            <p data-i18n="about_p2">
+              Designed for university, college, and school students in Bangladesh and worldwide, ExamPulse supports instant switching between বাংলা and English, saves every unread notification inside an in-app inbox, and survives phone reboots without needing internet access.
+            </p>
+          </div>
+
+          <div class="tag-row">
+            <span class="tag-pill" data-i18n="tag_edu">Education</span>
+            <span class="tag-pill" data-i18n="tag_prod">Productivity</span>
+            <span class="tag-pill" data-i18n="tag_offline">Offline-First</span>
+            <span class="tag-pill">ML Kit OCR</span>
+            <span class="tag-pill">Material 3</span>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-box">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <h3 data-i18n="f1_title">Night-Before Full Pop-up</h3>
+              <p data-i18n="f1_desc">Untruncated heads-up reminder the evening before each exam, plus an in-app Unread Notifications Inbox.</p>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+              </div>
+              <h3 data-i18n="f2_title">Exam-Morning Smart Alarm</h3>
+              <p data-i18n="f2_desc">Lock-screen wake-up alarm with custom ringtone or MP3 audio, continuous vibration, and 5/10/15 min snooze.</p>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+              </div>
+              <h3 data-i18n="f3_title">Offline Photo OCR Scanner</h3>
+              <p data-i18n="f3_desc">Snap or pick your printed/PDF routine photo to extract subjects, dates, times &amp; rooms right on your phone.</p>
+            </div>
+
+            <div class="feature-box">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3 data-i18n="f4_title">CSV, TXT, Paste &amp; Photo Vault</h3>
+              <p data-i18n="f4_desc">Import routine files, paste Bangla or English text, or save zoomable offline copies of your routine image.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- What's New Card -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="sec_whatsnew">What's new in v1.0.0</h2>
+          <ul class="safety-list">
+            <li class="safety-item">
+              <span class="safety-icon">✨</span>
+              <div>
+                <strong data-i18n="wn1_title">Initial Public Release</strong>
+                <span data-i18n="wn1_desc">Full offline exam routine scheduler with next-exam countdown and reboot-safe alarms.</span>
+              </div>
+            </li>
+            <li class="safety-item">
+              <span class="safety-icon">🔊</span>
+              <div>
+                <strong data-i18n="wn2_title">Custom Alarm Audio &amp; Vibration</strong>
+                <span data-i18n="wn2_desc">Pick any system ringtone or personal MP3 file, preview live, and vibrate continuously on exam morning.</span>
+              </div>
+            </li>
+            <li class="safety-item">
+              <span class="safety-icon">📷</span>
+              <div>
+                <strong data-i18n="wn3_title">On-Device Routine Photo OCR</strong>
+                <span data-i18n="wn3_desc">Extract subjects directly from routine images offline with inline editing before saving.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Column: How to Install + Data Safety + App Info -->
+      <div>
+        <div class="card" id="install-guide">
+          <h2 class="section-title" data-i18n="sec_install">How to install APK</h2>
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-num">1</span>
+              <div class="step-text" data-i18n="step1">
+                Tap <strong>Download APK (v1.0.0)</strong> above to download <code>ExamPulse.v1.0.0.apk</code> directly to your Android phone.
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">2</span>
+              <div class="step-text" data-i18n="step2">
+                Open the downloaded file from notifications or <strong>Downloads</strong>. If prompted, allow <strong>Install unknown apps</strong> for your browser.
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <div class="step-text" data-i18n="step3">
+                Launch <strong>ExamPulse</strong>, grant <strong>Notification</strong> &amp; <strong>Exact Alarm</strong> permissions, and scan or add your exam routine!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Play Store Signature Data Safety Card -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="sec_safety">Data safety</h2>
+          <ul class="safety-list">
+            <li class="safety-item">
+              <span class="safety-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <div>
+                <strong data-i18n="ds1_title">No data collected or shared</strong>
+                <span data-i18n="ds1_desc">Everything stays privately on your device with zero tracking or ads.</span>
+              </div>
+            </li>
+            <li class="safety-item">
+              <span class="safety-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </span>
+              <div>
+                <strong data-i18n="ds2_title">Works without Internet</strong>
+                <span data-i18n="ds2_desc">No Internet permission required — OCR, alarms, and storage are 100% local.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- App Information -->
+        <div class="card">
+          <h2 class="section-title" data-i18n="sec_info">App info</h2>
+          <div class="info-list">
+            <div class="info-row">
+              <span data-i18n="info_ver">Version</span>
+              <span>1.0.0</span>
+            </div>
+            <div class="info-row">
+              <span data-i18n="info_os">Requires Android</span>
+              <span>7.0 and up</span>
+            </div>
+            <div class="info-row">
+              <span data-i18n="info_lang">Languages</span>
+              <span>বাংলা, English</span>
+            </div>
+            <div class="info-row">
+              <span data-i18n="info_cat">Category</span>
+              <span data-i18n="tag_edu">Education</span>
+            </div>
+            <div class="info-row">
+              <span data-i18n="info_dev">Offered by</span>
+              <span>T H Mahir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Card -->
+    <section class="section">
+      <div class="card dev-card">
+        <div class="dev-profile">
+          <div class="dev-avatar">TH</div>
+          <div>
+            <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;" data-i18n="dev_heading">App Developer</div>
+            <div style="font-size: 1.15rem; font-weight: 800;">T H Mahir</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary);" data-i18n="dev_tagline">Building practical, privacy-first tools for students</div>
+          </div>
+        </div>
+        <div class="dev-actions">
+          <a class="btn-secondary" href="https://github.com/mahircce" target="_blank" rel="noopener noreferrer">github.com/mahircce</a>
+          <a class="btn-secondary" href="https://bio.link/thmahir" target="_blank" rel="noopener noreferrer">bio.link/thmahir</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        ExamPulse • Built by <a href="https://bio.link/thmahir" target="_blank" rel="noopener noreferrer">T H Mahir</a> •
+        <a href="https://github.com/mahircce/ExamPulse/releases" target="_blank" rel="noopener noreferrer" data-i18n="all_releases">All Releases</a>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Fullscreen Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
+    <button class="lightbox-close" id="lbClose" type="button" aria-label="Close">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="Screenshot preview" />
+      <div class="lightbox-caption" id="lbCaption"></div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="Next">›</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Image fallback handler (works for both GitHub public/assets/ss/ and local public/assets/aistudio/)
+    document.querySelectorAll('img[data-fallback]').forEach((img) => {
+      img.addEventListener('error', function handleFallback() {
+        if (!this.dataset.triedFallback) {
+          this.dataset.triedFallback = 'true';
+          this.src = this.dataset.fallback;
+        }
+      });
+    });
+
+    // Translations (English + Bangla)
+    const translations = {
+      en: {
+        store_pill: 'Android Store',
+        nav_get: 'Install APK',
+        badge_offline: '100% Offline',
+        badge_bilingual: 'বাংলা & English',
+        hero_subtitle: 'Offline Exam Routine Manager, Night-Before Reminder & Exam-Morning Smart Alarm for Students.',
+        free_no_ads: 'Free • No Ads • No Account Needed',
+        cta_download: 'Download APK (v1.0.0)',
+        cta_share: 'Share',
+        direct_release: 'Direct GitHub Release APK:',
+        android_req: 'Android 7.0+ (API 24)',
+        m_rating: 'Student Choice',
+        m_offline: 'Offline Ready',
+        m_ocr: 'Photo Scanner',
+        m_lang: 'Bilingual UI',
+        m_privacy: 'Privacy First',
+        sec_screenshots: 'Preview Screenshots',
+        sec_screenshots_hint: 'Tap any screen to inspect full-size',
+        shot1_title: 'Routine & Countdown',
+        shot1_sub: 'Next exam hero card & filters',
+        shot2_title: 'Offline Photo OCR',
+        shot2_sub: 'Scan photos, CSV/TXT & paste',
+        shot3_title: 'Smart Exam Editor',
+        shot3_sub: 'Custom night & morning alerts',
+        shot4_title: 'Alarms & Language',
+        shot4_sub: 'MP3 sound, vibration & বাংলা/EN',
+        sec_about: 'About this app',
+        about_p1: 'Never miss an exam or oversleep on exam morning again. ExamPulse lets students upload or scan their exam routine completely offline—then automatically notifies you the night before with full details and wakes you up on exam morning with a loud, customizable alarm and vibration.',
+        about_p2: 'Designed for university, college, and school students in Bangladesh and worldwide, ExamPulse supports instant switching between বাংলা and English, saves every unread notification inside an in-app inbox, and survives phone reboots without needing internet access.',
+        tag_edu: 'Education',
+        tag_prod: 'Productivity',
+        tag_offline: 'Offline-First',
+        f1_title: 'Night-Before Full Pop-up',
+        f1_desc: 'Untruncated heads-up reminder the evening before each exam, plus an in-app Unread Notifications Inbox.',
+        f2_title: 'Exam-Morning Smart Alarm',
+        f2_desc: 'Lock-screen wake-up alarm with custom ringtone or MP3 audio, continuous vibration, and 5/10/15 min snooze.',
+        f3_title: 'Offline Photo OCR Scanner',
+        f3_desc: 'Snap or pick your printed/PDF routine photo to extract subjects, dates, times & rooms right on your phone.',
+        f4_title: 'CSV, TXT, Paste & Photo Vault',
+        f4_desc: 'Import routine files, paste Bangla or English text, or save zoomable offline copies of your routine image.',
+        sec_whatsnew: "What's new in v1.0.0",
+        wn1_title: 'Initial Public Release',
+        wn1_desc: 'Full offline exam routine scheduler with next-exam countdown and reboot-safe alarms.',
+        wn2_title: 'Custom Alarm Audio & Vibration',
+        wn2_desc: 'Pick any system ringtone or personal MP3 file, preview live, and vibrate continuously on exam morning.',
+        wn3_title: 'On-Device Routine Photo OCR',
+        wn3_desc: 'Extract subjects directly from routine images offline with inline editing before saving.',
+        sec_install: 'How to install APK',
+        step1: 'Tap <strong>Download APK (v1.0.0)</strong> above to download <code>ExamPulse.v1.0.0.apk</code> directly to your Android phone.',
+        step2: 'Open the downloaded file from notifications or <strong>Downloads</strong>. If prompted, allow <strong>Install unknown apps</strong> for your browser.',
+        step3: 'Launch <strong>ExamPulse</strong>, grant <strong>Notification</strong> &amp; <strong>Exact Alarm</strong> permissions, and scan or add your exam routine!',
+        sec_safety: 'Data safety',
+        ds1_title: 'No data collected or shared',
+        ds1_desc: 'Everything stays privately on your device with zero tracking or ads.',
+        ds2_title: 'Works without Internet',
+        ds2_desc: 'No Internet permission required — OCR, alarms, and storage are 100% local.',
+        sec_info: 'App info',
+        info_ver: 'Version',
+        info_os: 'Requires Android',
+        info_lang: 'Languages',
+        info_cat: 'Category',
+        info_dev: 'Offered by',
+        dev_heading: 'App Developer',
+        dev_tagline: 'Building practical, privacy-first tools for students',
+        all_releases: 'All Releases',
+        toast_download: 'Downloading ExamPulse v1.0.0 APK...',
+        toast_copied: 'Download link copied to clipboard!'
+      },
+      bn: {
+        store_pill: 'অ্যান্ড্রয়েড স্টোর',
+        nav_get: 'ডাউনলোড APK',
+        badge_offline: '১০০% অফলাইন',
+        badge_bilingual: 'বাংলা ও English',
+        hero_subtitle: 'শিক্ষার্থীদের জন্য সম্পূর্ণ অফলাইন পরীক্ষার রুটিন ম্যানেজার — আগের রাতে নোটিফিকেশন এবং পরীক্ষার দিন সকালে স্মার্ট এলার্ম।',
+        free_no_ads: 'সম্পূর্ণ ফ্রি • কোনো বিজ্ঞাপন নেই • লগইন লাগে না',
+        cta_download: 'APK ডাউনলোড করুন (v1.0.0)',
+        cta_share: 'শেয়ার',
+        direct_release: 'ডিরেক্ট গিটহাব রিলিজ APK:',
+        android_req: 'Android 7.0+ (API 24)',
+        m_rating: 'শিক্ষার্থীদের পছন্দ',
+        m_offline: 'সম্পূর্ণ অফলাইন',
+        m_ocr: 'ছবি স্ক্যানার',
+        m_lang: 'দ্বিভাষিক অ্যাপ',
+        m_privacy: 'শতভাগ প্রাইভেট',
+        sec_screenshots: 'অ্যাপের স্ক্রিনশট',
+        sec_screenshots_hint: 'বড় করে দেখতে যেকোনো ছবিতে ট্যাপ করুন',
+        shot1_title: 'রুটিন ও কাউন্টডাউন',
+        shot1_sub: 'পরবর্তী পরীক্ষার কার্ড ও ফিল্টার',
+        shot2_title: 'অফলাইন ছবি স্ক্যান (OCR)',
+        shot2_sub: 'ছবি স্ক্যান, CSV/TXT ও টেক্সট পেস্ট',
+        shot3_title: 'স্মার্ট রুটিন এডিটর',
+        shot3_sub: 'রাত ও সকালের আলাদা সময় সেট',
+        shot4_title: 'এলার্ম ও ল্যাঙ্গুয়েজ সেটিংস',
+        shot4_sub: 'MP3 সাউন্ড, ভাইব্রেশন ও বাংলা/EN',
+        sec_about: 'অ্যাপ সম্পর্কে',
+        about_p1: 'পরীক্ষার রুটিন ভুলে যাওয়া বা পরীক্ষার দিন সকালে ঘুম থেকে দেরি করে ওঠার দুশ্চিন্তা আর নয়। ExamPulse-এ সম্পূর্ণ অফলাইনে পরীক্ষার রুটিন আপলোড বা ছবি থেকে স্ক্যান করে রাখলেই প্রতিটি পরীক্ষার আগের রাতে পুরো ডিটেইলসসহ নোটিফিকেশন এবং পরীক্ষার দিন সকালে কাস্টম সাউন্ড ও ভাইব্রেশনসহ এলার্ম বাজবে।',
+        about_p2: 'স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য তৈরি এই অ্যাপে বাংলা ও ইংরেজি ভাষা তাৎক্ষণিক পরিবর্তন করা যায়, সব আনরিড নোটিফিকেশন অ্যাপের ভেতরেই দেখা যায় এবং ফোন রিস্টার্ট হলেও এলার্ম নিরাপদ থাকে।',
+        tag_edu: 'শিক্ষা',
+        tag_prod: 'প্রোডাক্টিভিটি',
+        tag_offline: 'অফলাইন-ফার্স্ট',
+        f1_title: 'আগের রাতে সম্পূর্ণ নোটিফিকেশন',
+        f1_desc: 'পরীক্ষার আগের রাতে পুরো তথ্যসহ পপ-আপ নোটিফিকেশন এবং অ্যাপের ভেতরে আনরিড নোটিফিকেশন ইনবক্স।',
+        f2_title: 'পরীক্ষার সকালে স্মার্ট এলার্ম',
+        f2_desc: 'লক স্ক্রিনেও এলার্ম বাজবে—পছন্দের রিংটোন বা MP3 অডিও, ভাইব্রেশন এবং ৫/১০/১৫ মিনিট স্নুজ সুবিধা।',
+        f3_title: 'ছবি থেকে রুটিন স্ক্যান (OCR)',
+        f3_desc: 'প্রিন্টেড বা পিডিএফ রুটিনের ছবি থেকেই অফলাইনে সাবজেক্ট, তারিখ, সময় ও রুম নম্বর বের করুন।',
+        f4_title: 'CSV, TXT, পেস্ট ও ফটো ভল্ট',
+        f4_desc: 'ফাইল ইমপোর্ট, বাংলা/ইংরেজি টেক্সট পেস্ট অথবা রুটিনের জুমযোগ্য ছবি অফলাইনে সংরক্ষণ করুন।',
+        sec_whatsnew: 'v1.0.0 ভার্সনে নতুন যা থাকছে',
+        wn1_title: 'প্রথম পাবলিক রিলিজ',
+        wn1_desc: 'নেক্সট এক্সাম কাউন্টডাউন ও রিবুট-সেফ এলার্মসহ সম্পূর্ণ অফলাইন পরীক্ষার রুটিন ম্যানেজার।',
+        wn2_title: 'কাস্টম এলার্ম সাউন্ড ও ভাইব্রেশন',
+        wn2_desc: 'যেকোনো সিস্টেম রিংটোন বা MP3 অডিও সেট করুন, লাইভ প্রিভিউ শুনুন এবং ভাইব্রেশন অন/অফ করুন।',
+        wn3_title: 'অফলাইন ছবি OCR স্ক্যানার',
+        wn3_desc: 'ইন্টারনেট ছাড়াই রুটিনের ছবি থেকে সাবজেক্ট এড ও এডিট করার সুবিধা।',
+        sec_install: 'কীভাবে APK ইনস্টল করবেন',
+        step1: 'উপরের <strong>APK ডাউনলোড করুন (v1.0.0)</strong> বাটনে ট্যাপ করে <code>ExamPulse.v1.0.0.apk</code> ফাইলটি ফোনে নামান।',
+        step2: 'ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন। প্রথমবার <strong>Install unknown apps</strong> পারমিশন চাইলে অনুমতি দিন।',
+        step3: '<strong>ExamPulse</strong> ওপেন করে <strong>Notification</strong> ও <strong>Exact Alarm</strong> পারমিশন দিয়ে আপনার রুটিন যুক্ত করুন!',
+        sec_safety: 'ডেটা সেফটি ও প্রাইভেসি',
+        ds1_title: 'কোনো তথ্য সংগ্রহ বা শেয়ার করা হয় না',
+        ds1_desc: 'আপনার সব রুটিন ও ছবি শুধুমাত্র আপনার ফোনেই সুরক্ষিত থাকে, কোনো বিজ্ঞাপন বা ট্র্যাকিং নেই।',
+        ds2_title: 'ইন্টারনেট ছাড়াই ১০০% কাজ করে',
+        ds2_desc: 'কোনো ইন্টারনেট পারমিশন লাগে না—OCR স্ক্যানার, এলার্ম ও ডেটাবেস সম্পূর্ণ অফলাইন।',
+        sec_info: 'অ্যাপ তথ্য',
+        info_ver: 'ভার্সন',
+        info_os: 'অ্যান্ড্রয়েড ভার্সন',
+        info_lang: 'ভাষা',
+        info_cat: 'ক্যাটাগরি',
+        info_dev: 'ডেভেলপার',
+        dev_heading: 'অ্যাপ ডেভেলপার',
+        dev_tagline: 'শিক্ষার্থীদের জন্য কার্যকরী ও প্রাইভেসি-সুরক্ষিত অ্যাপ তৈরি',
+        all_releases: 'সব রিলিজ দেখুন',
+        toast_download: 'ExamPulse v1.0.0 APK ডাউনলোড শুরু হচ্ছে...',
+        toast_copied: 'ডাউনলোড লিংক কপি হয়েছে!'
+      }
+    };
+
+    let currentLang = 'en';
+    const langToggle = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      langLabel.textContent = lang === 'en' ? 'বাংলা' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    }
+
+    langToggle.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'bn' : 'en');
+    });
+
+    // Light / Dark Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    document.getElementById('mainDownloadBtn').addEventListener('click', () => {
+      showToast(translations[currentLang].toast_download);
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', async () => {
+      const shareUrl = window.location.href;
+      const downloadUrl = 'https://github.com/mahircce/ExamPulse/releases/download/v1.0.0/ExamPulse.v1.0.0.apk';
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'ExamPulse — Offline Exam Routine & Alarm',
+            text: 'Download ExamPulse Android App (100% Offline Exam Routine Manager & Smart Alarm)',
+            url: shareUrl.startsWith('http') ? shareUrl : downloadUrl
+          });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareUrl.startsWith('http') ? shareUrl : downloadUrl);
+        showToast(translations[currentLang].toast_copied);
+      } catch (_) {
+        showToast(downloadUrl);
+      }
+    });
+
+    // Carousel scroll buttons
+    const shotsTrack = document.getElementById('shotsTrack');
+    document.getElementById('scrollLeft').addEventListener('click', () => {
+      shotsTrack.scrollBy({ left: -260, behavior: 'smooth' });
+    });
+    document.getElementById('scrollRight').addEventListener('click', () => {
+      shotsTrack.scrollBy({ left: 260, behavior: 'smooth' });
+    });
+
+    // Lightbox Preview
+    const shotCards = Array.from(document.querySelectorAll('.shot-card'));
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbCaption = document.getElementById('lbCaption');
+    let activeShot = 0;
+
+    function openLightbox(index) {
+      activeShot = (index + shotCards.length) % shotCards.length;
+      const card = shotCards[activeShot];
+      const img = card.querySelector('img');
+      const title = card.querySelector('strong').textContent;
+      const sub = card.querySelector('span').textContent;
+      lbImg.src = img.currentSrc || img.src;
+      lbCaption.textContent = `${title} — ${sub}`;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    shotCards.forEach((card, idx) => {
+      card.addEventListener('click', () => openLightbox(idx));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(activeShot - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(activeShot + 1));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(activeShot - 1);
+      if (e.key === 'ArrowRight') openLightbox(activeShot + 1);
+    });
+  </script>
+</body>
+</html>
