@@ -923,10 +923,343 @@
       font-weight: 600;
     }
 
+    /* Ratings & Reviews (App Store / Play Store style) */
+    .metric-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      border-radius: 12px;
+      transition: background 0.18s ease;
+    }
+
+    .metric-link:hover {
+      background: var(--surface-hover);
+    }
+
+    .rating-overview {
+      display: grid;
+      grid-template-columns: 155px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .rating-big {
+      text-align: center;
+    }
+
+    .rating-score {
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .rating-stars-display {
+      color: var(--amber);
+      font-size: 1.08rem;
+      letter-spacing: 2px;
+      margin: 8px 0 4px;
+    }
+
+    .rating-count {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .rating-bars {
+      display: grid;
+      gap: 7px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 18px 1fr 28px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), #00e084);
+      transition: width 0.4s ease;
+    }
+
+    .rate-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .rate-box-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rate-box-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .star-picker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .star-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 1.45rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .star-btn:hover,
+    .star-btn.hovered,
+    .star-btn.active {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+      transform: scale(1.06);
+    }
+
+    .star-label {
+      margin-left: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .review-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .review-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn-rate-submit {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.18s ease, transform 0.14s ease;
+    }
+
+    .btn-rate-submit:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-public-gh {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-public-gh:hover {
+      border-color: var(--brand);
+      background: var(--surface-hover);
+    }
+
+    .reviews-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .review-item {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: #a993ff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    [data-theme="light"] .review-avatar {
+      color: var(--brand);
+    }
+
+    .review-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .review-source {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .review-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 1px;
+    }
+
+    .review-stars {
+      color: var(--amber);
+      letter-spacing: 1px;
+      font-size: 0.82rem;
+    }
+
+    .review-body {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .review-del-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .review-del-btn:hover {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+
+    .reviews-empty {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
     /* Responsive */
     @media (max-width: 860px) {
       .store-grid {
         grid-template-columns: 1fr;
+      }
+      .rating-overview {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
       .metrics-strip {
         grid-template-columns: repeat(3, 1fr);
@@ -1081,10 +1414,10 @@
 
       <!-- Store Metrics Bar -->
       <div class="metrics-strip">
-        <div class="metric-item">
-          <div class="metric-val">5.0 <span class="star">★</span></div>
-          <div class="metric-label" data-i18n="m_rating">Student Choice</div>
-        </div>
+        <a href="#ratings" class="metric-item metric-link" aria-label="Go to ratings and reviews">
+          <div class="metric-val"><span id="heroRatingVal">—</span> <span class="star">★</span></div>
+          <div class="metric-label" id="heroRatingLabel" data-i18n="m_rating">Rate Now</div>
+        </a>
         <div class="metric-item">
           <div class="metric-val">100%</div>
           <div class="metric-label" data-i18n="m_offline">Offline Ready</div>
@@ -1238,6 +1571,73 @@
               <p data-i18n="f4_desc">Import routine files, paste Bangla or English text, or save zoomable offline copies of your routine image.</p>
             </div>
           </div>
+        </div>
+
+        <!-- Ratings & Reviews Card -->
+        <div class="card" id="ratings">
+          <div class="section-header" style="margin-bottom: 4px;">
+            <h2 class="section-title" data-i18n="sec_ratings">Ratings &amp; reviews</h2>
+            <span class="badge badge-green" id="syncStatusBadge" data-i18n="sync_live">Live Reviews</span>
+          </div>
+
+          <div class="rating-overview">
+            <div class="rating-big">
+              <div class="rating-score" id="avgScore">0.0</div>
+              <div class="rating-stars-display" id="avgStars">☆☆☆☆☆</div>
+              <div class="rating-count" id="totalReviewsText">0 reviews</div>
+            </div>
+            <div class="rating-bars" id="ratingBars">
+              <div class="bar-row"><span>5</span><div class="bar-track"><div class="bar-fill" data-star="5"></div></div><span data-count="5">0</span></div>
+              <div class="bar-row"><span>4</span><div class="bar-track"><div class="bar-fill" data-star="4"></div></div><span data-count="4">0</span></div>
+              <div class="bar-row"><span>3</span><div class="bar-track"><div class="bar-fill" data-star="3"></div></div><span data-count="3">0</span></div>
+              <div class="bar-row"><span>2</span><div class="bar-track"><div class="bar-fill" data-star="2"></div></div><span data-count="2">0</span></div>
+              <div class="bar-row"><span>1</span><div class="bar-track"><div class="bar-fill" data-star="1"></div></div><span data-count="1">0</span></div>
+            </div>
+          </div>
+
+          <div class="rate-box">
+            <div class="rate-box-title" data-i18n="rate_title">Rate this app</div>
+            <div class="rate-box-sub" data-i18n="rate_sub">Tell other students what you think about ExamPulse</div>
+
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Select star rating">
+              <button class="star-btn" type="button" data-value="1" aria-label="1 star">★</button>
+              <button class="star-btn" type="button" data-value="2" aria-label="2 stars">★</button>
+              <button class="star-btn" type="button" data-value="3" aria-label="3 stars">★</button>
+              <button class="star-btn" type="button" data-value="4" aria-label="4 stars">★</button>
+              <button class="star-btn" type="button" data-value="5" aria-label="5 stars">★</button>
+              <span class="star-label" id="starLabel"></span>
+            </div>
+
+            <form class="review-form" id="reviewForm">
+              <input
+                class="form-input"
+                id="reviewerName"
+                type="text"
+                maxlength="40"
+                placeholder="Your name (optional)"
+                data-i18n-placeholder="ph_name"
+              />
+              <textarea
+                class="form-textarea"
+                id="reviewText"
+                maxlength="400"
+                placeholder="Write a short review about ExamPulse..."
+                data-i18n-placeholder="ph_review"
+              ></textarea>
+              <div class="review-actions">
+                <button class="btn-rate-submit" type="submit">
+                  <span>★</span>
+                  <span data-i18n="btn_submit_review">Submit Rating</span>
+                </button>
+                <button class="btn-public-gh" id="publishGitHubBtn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0.3C5.37 0.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 22.1 24 17.6 24 12.3 24 5.67 18.63 0.3 12 0.3z"/></svg>
+                  <span data-i18n="btn_public_gh">Post Publicly on GitHub</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="reviews-list" id="reviewsList"></div>
         </div>
 
         <!-- What's New Card -->
@@ -1468,7 +1868,28 @@
         dev_tagline: 'Building practical, privacy-first tools for students',
         all_releases: 'All Releases',
         toast_download: 'Downloading ExamPulse v1.0.0 APK...',
-        toast_copied: 'Download link copied to clipboard!'
+        toast_copied: 'Download link copied to clipboard!',
+        sec_ratings: 'Ratings & reviews',
+        sync_live: 'Live Reviews',
+        rate_title: 'Rate this app',
+        rate_sub: 'Tell other students what you think about ExamPulse',
+        ph_name: 'Your name (optional)',
+        ph_review: 'Write a short review about ExamPulse...',
+        btn_submit_review: 'Submit Rating',
+        btn_public_gh: 'Post Publicly on GitHub',
+        reviews_empty: 'No reviews yet — tap a star above to leave the first rating!',
+        toast_pick_star: 'Please select 1 to 5 stars first.',
+        toast_review_saved: 'Thank you! Your rating has been saved.',
+        toast_review_deleted: 'Your review was removed.',
+        toast_gh_open: 'Opening GitHub to post your public review...',
+        badge_public: 'Public',
+        badge_yours: 'Your review',
+        btn_delete: 'Delete',
+        default_student: 'Student',
+        rate_now: 'Rate Now',
+        review_word_one: 'review',
+        review_word_many: 'reviews',
+        star_labels: ['', 'Needs work', 'Fair', 'Good', 'Very Good', 'Awesome!']
       },
       bn: {
         store_pill: 'অ্যান্ড্রয়েড স্টোর',
@@ -1536,7 +1957,28 @@
         dev_tagline: 'শিক্ষার্থীদের জন্য কার্যকরী ও প্রাইভেসি-সুরক্ষিত অ্যাপ তৈরি',
         all_releases: 'সব রিলিজ দেখুন',
         toast_download: 'ExamPulse v1.0.0 APK ডাউনলোড শুরু হচ্ছে...',
-        toast_copied: 'ডাউনলোড লিংক কপি হয়েছে!'
+        toast_copied: 'ডাউনলোড লিংক কপি হয়েছে!',
+        sec_ratings: 'রেটিং ও রিভিউ',
+        sync_live: 'লাইভ রিভিউ',
+        rate_title: 'অ্যাপটিকে রেটিং দিন',
+        rate_sub: 'ExamPulse সম্পর্কে আপনার অভিজ্ঞতা অন্য শিক্ষার্থীদের জানান',
+        ph_name: 'আপনার নাম (ঐচ্ছিক)',
+        ph_review: 'অ্যাপটি কেমন লাগল ছোট্ট করে লিখুন...',
+        btn_submit_review: 'রেটিং সাবমিট করুন',
+        btn_public_gh: 'গিটহাবে পাবলিক পোস্ট করুন',
+        reviews_empty: 'এখনো কোনো রিভিউ নেই — উপরের স্টারে ট্যাপ করে প্রথম রেটিংটি দিন!',
+        toast_pick_star: 'আগে ১ থেকে ৫ এর মধ্যে একটি স্টার সিলেক্ট করুন।',
+        toast_review_saved: 'ধন্যবাদ! আপনার রেটিং যুক্ত হয়েছে।',
+        toast_review_deleted: 'আপনার রিভিউটি মুছে ফেলা হয়েছে।',
+        toast_gh_open: 'সবার দেখার জন্য গিটহাব রিভিউ পেজ খোলা হচ্ছে...',
+        badge_public: 'পাবলিক',
+        badge_yours: 'আপনার রিভিউ',
+        btn_delete: 'মুছুন',
+        default_student: 'শিক্ষার্থী',
+        rate_now: 'রেটিং দিন',
+        review_word_one: 'টি রিভিউ',
+        review_word_many: 'টি রিভিউ',
+        star_labels: ['', 'আরো উন্নতি দরকার', 'মোটামুটি', 'ভালো', 'খুব ভালো', 'অসাধারণ!']
       }
     };
 
@@ -1554,6 +1996,18 @@
           el.innerHTML = translations[lang][key];
         }
       });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang][key]) {
+          el.setAttribute('placeholder', translations[lang][key]);
+        }
+      });
+      if (typeof renderRatings === 'function') {
+        renderRatings();
+      }
+      if (typeof updateStarLabel === 'function') {
+        updateStarLabel(selectedRating);
+      }
     }
 
     langToggle.addEventListener('click', () => {
@@ -1659,6 +2113,297 @@
       if (e.key === 'ArrowLeft') openLightbox(activeShot - 1);
       if (e.key === 'ArrowRight') openLightbox(activeShot + 1);
     });
+
+    // =========================================================
+    // Interactive Ratings & Reviews (Local + Live GitHub Public)
+    // =========================================================
+    const LOCAL_REVIEWS_KEY = 'exampulse_user_reviews_v1';
+    const GITHUB_REPO = 'mahircce/ExamPulse';
+    const starBtns = Array.from(document.querySelectorAll('.star-btn'));
+    const starLabelEl = document.getElementById('starLabel');
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewerNameInput = document.getElementById('reviewerName');
+    const reviewTextInput = document.getElementById('reviewText');
+    const publishGitHubBtn = document.getElementById('publishGitHubBtn');
+    const reviewsListEl = document.getElementById('reviewsList');
+
+    let selectedRating = 0;
+    let publicReviews = [];
+
+    function loadLocalReviews() {
+      try {
+        const raw = localStorage.getItem(LOCAL_REVIEWS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveLocalReviews(items) {
+      try {
+        localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(items));
+      } catch (_) {}
+    }
+
+    function updateStarButtons(highlightCount) {
+      starBtns.forEach((btn) => {
+        const v = Number(btn.dataset.value);
+        btn.classList.toggle('active', v <= selectedRating);
+        btn.classList.toggle('hovered', v <= highlightCount && highlightCount > 0);
+      });
+    }
+
+    function updateStarLabel(count) {
+      const labels = translations[currentLang].star_labels || [];
+      starLabelEl.textContent = count > 0 ? `${count}/5 — ${labels[count] || ''}` : '';
+    }
+
+    starBtns.forEach((btn) => {
+      const val = Number(btn.dataset.value);
+      btn.addEventListener('mouseenter', () => {
+        updateStarButtons(val);
+        updateStarLabel(val);
+      });
+      btn.addEventListener('mouseleave', () => {
+        updateStarButtons(0);
+        updateStarLabel(selectedRating);
+      });
+      btn.addEventListener('click', () => {
+        selectedRating = val;
+        updateStarButtons(0);
+        updateStarLabel(selectedRating);
+      });
+    });
+
+    function starsString(n) {
+      const clamped = Math.max(0, Math.min(5, Math.round(n)));
+      return '★'.repeat(clamped) + '☆'.repeat(5 - clamped);
+    }
+
+    function formatShortDate(iso) {
+      try {
+        return new Date(iso).toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function getAllReviews() {
+      const local = loadLocalReviews().map((r) => ({ ...r, source: 'local' }));
+      const combined = [...local, ...publicReviews];
+      combined.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      return combined;
+    }
+
+    function renderRatings() {
+      const t = translations[currentLang];
+      const all = getAllReviews();
+      const total = all.length;
+      const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      let sum = 0;
+
+      all.forEach((r) => {
+        const s = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        counts[s] += 1;
+        sum += s;
+      });
+
+      const avg = total > 0 ? sum / total : 0;
+      document.getElementById('avgScore').textContent = total > 0 ? avg.toFixed(1) : '—';
+      document.getElementById('avgStars').textContent = total > 0 ? starsString(avg) : '☆☆☆☆☆';
+
+      const reviewWord = total === 1 ? t.review_word_one : t.review_word_many;
+      document.getElementById('totalReviewsText').textContent = `${total} ${reviewWord}`;
+
+      // Sync hero metric badge
+      document.getElementById('heroRatingVal').textContent = total > 0 ? avg.toFixed(1) : 'New';
+      document.getElementById('heroRatingLabel').textContent =
+        total > 0 ? `${total} ${reviewWord}` : t.rate_now;
+
+      // Update distribution bars
+      for (let star = 1; star <= 5; star++) {
+        const pct = total > 0 ? (counts[star] / total) * 100 : 0;
+        const fill = document.querySelector(`.bar-fill[data-star="${star}"]`);
+        const cnt = document.querySelector(`[data-count="${star}"]`);
+        if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+        if (cnt) cnt.textContent = String(counts[star]);
+      }
+
+      // Render reviews safely using DOM nodes (XSS-safe)
+      reviewsListEl.textContent = '';
+      if (total === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'reviews-empty';
+        empty.textContent = t.reviews_empty;
+        reviewsListEl.appendChild(empty);
+        return;
+      }
+
+      all.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'review-item';
+
+        const head = document.createElement('div');
+        head.className = 'review-head';
+
+        const authorWrap = document.createElement('div');
+        authorWrap.className = 'review-author';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'review-avatar';
+        const displayName = (item.author || t.default_student).trim();
+        avatar.textContent = displayName.slice(0, 2).toUpperCase();
+
+        const nameCol = document.createElement('div');
+        const nameRow = document.createElement('div');
+        nameRow.className = 'review-name';
+
+        const nameText = document.createElement('span');
+        nameText.textContent = displayName;
+        nameRow.appendChild(nameText);
+
+        const badge = document.createElement('span');
+        badge.className = 'review-source';
+        badge.textContent = item.source === 'github' ? t.badge_public : t.badge_yours;
+        nameRow.appendChild(badge);
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'review-meta';
+
+        const starsEl = document.createElement('span');
+        starsEl.className = 'review-stars';
+        starsEl.textContent = starsString(item.rating);
+
+        const dateEl = document.createElement('span');
+        dateEl.textContent = formatShortDate(item.createdAt);
+
+        metaRow.appendChild(starsEl);
+        metaRow.appendChild(dateEl);
+
+        nameCol.appendChild(nameRow);
+        nameCol.appendChild(metaRow);
+        authorWrap.appendChild(avatar);
+        authorWrap.appendChild(nameCol);
+        head.appendChild(authorWrap);
+
+        if (item.source === 'local') {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'review-del-btn';
+          delBtn.textContent = t.btn_delete;
+          delBtn.addEventListener('click', () => {
+            const next = loadLocalReviews().filter((r) => r.id !== item.id);
+            saveLocalReviews(next);
+            renderRatings();
+            showToast(translations[currentLang].toast_review_deleted);
+          });
+          head.appendChild(delBtn);
+        }
+
+        card.appendChild(head);
+
+        if (item.comment && item.comment.trim()) {
+          const body = document.createElement('p');
+          body.className = 'review-body';
+          body.textContent = item.comment.trim();
+          card.appendChild(body);
+        }
+
+        reviewsListEl.appendChild(card);
+      });
+    }
+
+    reviewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (selectedRating < 1 || selectedRating > 5) {
+        showToast(translations[currentLang].toast_pick_star);
+        return;
+      }
+      const author = reviewerNameInput.value.trim() || translations[currentLang].default_student;
+      const comment = reviewTextInput.value.trim();
+      const entry = {
+        id: `local_${Date.now()}`,
+        author,
+        rating: selectedRating,
+        comment,
+        createdAt: new Date().toISOString()
+      };
+      const existing = loadLocalReviews();
+      existing.unshift(entry);
+      saveLocalReviews(existing);
+
+      reviewerNameInput.value = '';
+      reviewTextInput.value = '';
+      selectedRating = 0;
+      updateStarButtons(0);
+      updateStarLabel(0);
+      renderRatings();
+      showToast(translations[currentLang].toast_review_saved);
+    });
+
+    publishGitHubBtn.addEventListener('click', () => {
+      if (selectedRating < 1 || selectedRating > 5) {
+        showToast(translations[currentLang].toast_pick_star);
+        return;
+      }
+      const author = reviewerNameInput.value.trim() || 'Student';
+      const comment = reviewTextInput.value.trim() || 'Great offline exam routine app!';
+      const title = `[${selectedRating}★] Review by ${author}`;
+      const body = `**Rating:** ${'★'.repeat(selectedRating)}${'☆'.repeat(5 - selectedRating)} (${selectedRating}/5)\n\n${comment}`;
+      const url = `https://github.com/${GITHUB_REPO}/issues/new?labels=review&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+      showToast(translations[currentLang].toast_gh_open);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    function parseRatingFromIssue(issue) {
+      const text = `${issue.title || ''} ${issue.body || ''}`;
+      const m1 = text.match(/\[([1-5])\s*[★*]/);
+      if (m1) return Number(m1[1]);
+      const m2 = text.match(/\b([1-5])\s*\/\s*5\b/);
+      if (m2) return Number(m2[1]);
+      const starCount = (issue.title || '').match(/★/g);
+      if (starCount && starCount.length >= 1 && starCount.length <= 5) return starCount.length;
+      return 5;
+    }
+
+    function cleanIssueBody(body) {
+      return (body || '')
+        .replace(/\*\*Rating:\*\*[^\n]*/i, '')
+        .trim();
+    }
+
+    async function fetchPublicGitHubReviews() {
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${GITHUB_REPO}/issues?labels=review&state=open&per_page=50`,
+          { headers: { Accept: 'application/vnd.github+json' } }
+        );
+        if (!res.ok) return;
+        const issues = await res.json();
+        if (!Array.isArray(issues)) return;
+        publicReviews = issues
+          .filter((i) => !i.pull_request)
+          .map((i) => ({
+            id: `gh_${i.id}`,
+            author: (i.user && i.user.login) || 'GitHub User',
+            rating: parseRatingFromIssue(i),
+            comment: cleanIssueBody(i.body),
+            createdAt: i.created_at,
+            source: 'github'
+          }));
+        renderRatings();
+      } catch (_) {
+        // Offline or rate-limited; local ratings still work seamlessly
+      }
+    }
+
+    renderRatings();
+    fetchPublicGitHubReviews();
   </script>
 </body>
 </html>
