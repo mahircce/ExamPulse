@@ -1,0 +1,117 @@
+<resources>
+    <string name="app_name">ExamPulse</string>
+    <string name="app_subtitle">অফলাইন রুটিন, রাতের রিমাইন্ডার ও সকালের অ্যালার্ম</string>
+
+    <!-- Navigation -->
+    <string name="nav_routine">রুটিন</string>
+    <string name="nav_upload">আপলোড</string>
+    <string name="nav_settings">অ্যালার্ম</string>
+
+    <!-- Home / Schedule -->
+    <string name="next_exam_label">পরবর্তী পরীক্ষা</string>
+    <string name="upcoming_exams_count">%1$sটি আসন্ন পরীক্ষা</string>
+    <string name="filter_upcoming">আসন্ন</string>
+    <string name="filter_all">সবগুলো</string>
+    <string name="filter_completed">সম্পন্ন</string>
+    <string name="add_exam_fab">পরীক্ষা যোগ করুন</string>
+    <string name="quick_upload_cd">রুটিন আপলোড করুন</string>
+    <string name="empty_routine_title">এখনও কোনো পরীক্ষা যোগ করা হয়নি</string>
+    <string name="empty_routine_desc">আপনার পরীক্ষার রুটিন ফাইল আপলোড করুন, টেক্সট পেস্ট করুন অথবা ম্যানুয়ালি পরীক্ষা যোগ করুন। অ্যাপটি অফলাইনেই আগের রাতে নোটিফিকেশন ও সকালে অ্যালার্ম দিবে।</string>
+    <string name="empty_filtered_title">এই তালিকায় কোনো পরীক্ষা নেই</string>
+    <string name="empty_filtered_desc">অন্য ফিল্টার বেছে নিন অথবা নতুন পরীক্ষা যোগ করুন।</string>
+    <string name="upload_routine_cta">রুটিন আপলোড করুন</string>
+    <string name="add_manual_cta">ম্যানুয়ালি যোগ করুন</string>
+
+    <!-- Permissions -->
+    <string name="permission_notif_title">নোটিফিকেশন অনুমতি প্রয়োজন</string>
+    <string name="permission_notif_desc">আগের রাতের নোটিফিকেশন ও সকালের অ্যালার্ম পেতে অনুমতি দিন।</string>
+    <string name="permission_exact_alarm_title">সঠিক সময়ে অ্যালার্মের অনুমতি</string>
+    <string name="permission_exact_alarm_desc">একদম নির্দিষ্ট সময়ে অ্যালার্ম বাজতে সেটিংস থেকে অনুমতি চালু করুন।</string>
+    <string name="permission_grant_btn">অনুমতি দিন</string>
+    <string name="permission_ready">চালু আছে</string>
+
+    <!-- Exam Card -->
+    <string name="night_reminder_chip">আগের রাত %1$s</string>
+    <string name="morning_alarm_chip">সকালের অ্যালার্ম %1$s</string>
+    <string name="night_reminder_off">রাতের নোটিফিকেশন বন্ধ</string>
+    <string name="morning_alarm_off">সকালের অ্যালার্ম বন্ধ</string>
+    <string name="mark_completed">সম্পন্ন</string>
+    <string name="mark_upcoming">আসন্ন করুন</string>
+    <string name="edit_exam">সম্পাদনা</string>
+    <string name="delete_exam">মুছুন</string>
+    <string name="delete_confirm_title">পরীক্ষা মুছে ফেলবেন?</string>
+    <string name="delete_confirm_body">“%1$s” পরীক্ষাটি এবং এর নির্ধারিত নোটিফিকেশন ও অ্যালার্ম মুছে যাবে।</string>
+    <string name="cancel">বাতিল</string>
+    <string name="confirm_delete">মুছে ফেলুন</string>
+    <string name="save">সংরক্ষণ করুন</string>
+
+    <!-- Add / Edit Exam Dialog -->
+    <string name="add_exam_title">নতুন পরীক্ষা যোগ করুন</string>
+    <string name="edit_exam_title">পরীক্ষার তথ্য সম্পাদনা</string>
+    <string name="field_subject">বিষয়ের নাম *</string>
+    <string name="field_subject_hint">যেমন: পদার্থবিজ্ঞান ১ম পত্র বা CSE-301</string>
+    <string name="field_course_code">বিষয় কোড (ঐচ্ছিক)</string>
+    <string name="field_course_code_hint">যেমন: PHY-101</string>
+    <string name="field_exam_date">পরীক্ষার তারিখ</string>
+    <string name="field_exam_time">পরীক্ষা শুরুর সময়</string>
+    <string name="field_room">কেন্দ্র / কক্ষ নম্বর (ঐচ্ছিক)</string>
+    <string name="field_room_hint">যেমন: ভবন-২, রুম ৩০৪</string>
+    <string name="field_notes">নোট / সিলেবাস (ঐচ্ছিক)</string>
+    <string name="field_notes_hint">যেমন: অ্যাডমিট কার্ড ও ক্যালকুলেটর নিতে হবে</string>
+    <string name="section_alerts">অ্যালার্ট ও অ্যালার্ম</string>
+    <string name="toggle_night_notif">আগের রাতে নোটিফিকেশন</string>
+    <string name="toggle_morning_alarm">পরীক্ষার দিন সকালে অ্যালার্ম</string>
+    <string name="error_subject_required">বিষয়ের নাম লিখুন</string>
+
+    <!-- Upload & Routine Vault -->
+    <string name="upload_screen_title">রুটিন আপলোড ও সংরক্ষণ</string>
+    <string name="upload_file_title">রুটিন ফাইল ইম্পোর্ট (CSV / TXT)</string>
+    <string name="upload_file_desc">ডিভাইস থেকে .csv বা .txt রুটিন ফাইল বেছে নিন — অ্যাপটি স্বয়ংক্রিয়ভাবে সব পরীক্ষার তারিখ ও সময় পড়ে রুটিনে যোগ করবে।</string>
+    <string name="upload_file_btn">ফাইল বাছাই করুন</string>
+
+    <string name="paste_text_title">রুটিন টেক্সট পেস্ট করুন</string>
+    <string name="paste_text_desc">নোটিশ, মেসেজ বা পিডিএফ থেকে কপি করা রুটিন এখানে পেস্ট করে এক ক্লিকেই সব পরীক্ষা যোগ করুন।</string>
+    <string name="paste_text_hint">প্রতি লাইনে তারিখ ও বিষয় লিখুন, যেমন:\n15/12/2026, 10:00 AM, পদার্থবিজ্ঞান ১ম পত্র, রুম ৩০২\n18/12/2026 | 10:00 AM | গণিত ২য় পত্র | হল-১</string>
+    <string name="load_sample_btn">নমুনা দেখুন</string>
+    <string name="parse_text_btn">রুটিন বিশ্লেষণ করুন</string>
+
+    <string name="upload_photo_title">রুটিনের ছবি সংরক্ষণ করুন</string>
+    <string name="upload_photo_desc">রুটিনের ছবি বা স্ক্রিনশট অফলাইনে সেভ করে রাখুন, জুম করে দেখুন এবং ছবি দেখে দ্রুত পরীক্ষা যোগ করুন।</string>
+    <string name="upload_photo_btn">ছবি আপলোড করুন</string>
+    <string name="saved_photos_header">সংরক্ষিত রুটিনের ছবি</string>
+    <string name="no_saved_photos">এখনও কোনো রুটিনের ছবি সংরক্ষণ করা হয়নি</string>
+    <string name="add_from_photo_btn">এই ছবি দেখে পরীক্ষা যোগ করুন</string>
+    <string name="import_preview_title">শনাক্তকৃত পরীক্ষা (%1$sটি)</string>
+    <string name="import_preview_desc">যেসব পরীক্ষা যোগ করতে চান সেগুলো টিক চিহ্ন দিয়ে নিশ্চিত করুন। সবার জন্য রাতের নোটিফিকেশন ও সকালের অ্যালার্ম সেট হয়ে যাবে।</string>
+    <string name="import_selected_btn">নির্বাচিত পরীক্ষা যোগ করুন (%1$s)</string>
+    <string name="import_none_found">কোনো পরীক্ষার তারিখ শনাক্ত করা যায়নি। প্রতিটি লাইনে তারিখ (যেমন 20/12/2026) ও বিষয়ের নাম আছে কিনা দেখে নিন।</string>
+
+    <!-- Settings & Alarm Controls -->
+    <string name="settings_title">নোটিফিকেশন ও অ্যালার্ম সেটিংস</string>
+    <string name="default_times_header">ডিফল্ট সময়সূচি</string>
+    <string name="default_night_label">আগের রাতের নোটিফিকেশন সময়</string>
+    <string name="default_night_desc">প্রতিটি পরীক্ষার আগের রাতে এই সময়ে নোটিফিকেশন আসবে</string>
+    <string name="default_morning_label">পরীক্ষার দিন সকালের অ্যালার্ম</string>
+    <string name="default_morning_desc">পরীক্ষার দিন সকালে এই সময়ে অ্যালার্ম বাজবে</string>
+    <string name="apply_all_btn">সব আসন্ন পরীক্ষায় এই সময় প্রয়োগ করুন</string>
+    <string name="alarm_behavior_header">অ্যালার্মের ধরন</string>
+    <string name="alarm_sound_label">অ্যালার্মের সাউন্ড চালু</string>
+    <string name="alarm_vibrate_label">ভাইব্রেশন চালু</string>
+    <string name="snooze_duration_label">স্নুজ সময়কাল</string>
+    <string name="test_tools_header">অফলাইন অ্যালার্ট পরীক্ষা করুন</string>
+    <string name="test_night_btn">রাতের নোটিফিকেশন টেস্ট</string>
+    <string name="test_morning_btn">সকালের অ্যালার্ম টেস্ট</string>
+
+    <!-- Notification & Alarm Ringing -->
+    <string name="channel_night_name">পরীক্ষার আগের রাতের নোটিফিকেশন</string>
+    <string name="channel_night_desc">পরীক্ষার আগের রাতে প্রস্তুতির রিমাইন্ডার নোটিফিকেশন</string>
+    <string name="channel_morning_name">পরীক্ষার সকালের অ্যালার্ম</string>
+    <string name="channel_morning_desc">পরীক্ষার দিন সকালের উচ্চ অগ্রাধিকার অ্যালার্ম</string>
+    <string name="notif_night_title">আগামীকাল পরীক্ষা: %1$s</string>
+    <string name="notif_night_body">সময়: %1$s%2$s। অ্যাডমিট কার্ড, কলম ও প্রয়োজনীয় কাগজপত্র গুছিয়ে রাখুন এবং ভালো ঘুম দিন।</string>
+    <string name="alarm_morning_title">আজ পরীক্ষা: %1$s</string>
+    <string name="alarm_morning_subtitle">পরীক্ষা শুরু %1$s%2$s — ঘুম থেকে উঠুন ও প্রস্তুতি নিন!</string>
+    <string name="alarm_dismiss">অ্যালার্ম বন্ধ করুন</string>
+    <string name="alarm_snooze">%1$s মিনিট স্নুজ</string>
+    <string name="alarm_good_luck">আপনার পরীক্ষার জন্য শুভকামনা!</string>
+</resources>

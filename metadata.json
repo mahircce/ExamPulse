@@ -1,0 +1,6 @@
+{
+  "name": "ExamPulse",
+  "description": "Offline exam routine manager with night-before notifications, custom morning alarms, and Bengali/English support",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
