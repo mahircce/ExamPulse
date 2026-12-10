@@ -1419,6 +1419,10 @@
           <div class="metric-label" id="heroRatingLabel" data-i18n="m_rating">Rate Now</div>
         </a>
         <div class="metric-item">
+          <div class="metric-val" id="heroDownloadCount">—</div>
+          <div class="metric-label" data-i18n="m_downloads">Downloads</div>
+        </div>
+        <div class="metric-item">
           <div class="metric-val">100%</div>
           <div class="metric-label" data-i18n="m_offline">Offline Ready</div>
         </div>
@@ -1429,10 +1433,6 @@
         <div class="metric-item">
           <div class="metric-val">BN / EN</div>
           <div class="metric-label" data-i18n="m_lang">Bilingual UI</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-val">0 Ads</div>
-          <div class="metric-label" data-i18n="m_privacy">Privacy First</div>
         </div>
       </div>
     </section>
@@ -1728,6 +1728,10 @@
               <span>1.0.0</span>
             </div>
             <div class="info-row">
+              <span data-i18n="info_downloads">Downloads</span>
+              <span id="infoDownloadCount">—</span>
+            </div>
+            <div class="info-row">
               <span data-i18n="info_os">Requires Android</span>
               <span>7.0 and up</span>
             </div>
@@ -1813,6 +1817,7 @@
         direct_release: 'Direct GitHub Release APK:',
         android_req: 'Android 7.0+ (API 24)',
         m_rating: 'Student Choice',
+        m_downloads: 'Downloads',
         m_offline: 'Offline Ready',
         m_ocr: 'Photo Scanner',
         m_lang: 'Bilingual UI',
@@ -1859,6 +1864,7 @@
         ds2_desc: 'No Internet permission required — OCR, alarms, and storage are 100% local.',
         sec_info: 'App info',
         info_ver: 'Version',
+        info_downloads: 'Downloads',
         info_os: 'Requires Android',
         info_lang: 'Languages',
         info_cat: 'Category',
@@ -1904,6 +1910,7 @@
         direct_release: 'ডিরেক্ট গিটহাব রিলিজ APK:',
         android_req: 'Android 7.0+ (API 24)',
         m_rating: 'শিক্ষার্থীদের পছন্দ',
+        m_downloads: 'ডাউনলোড',
         m_offline: 'সম্পূর্ণ অফলাইন',
         m_ocr: 'ছবি স্ক্যানার',
         m_lang: 'দ্বিভাষিক অ্যাপ',
@@ -1950,6 +1957,7 @@
         ds2_desc: 'কোনো ইন্টারনেট পারমিশন লাগে না—OCR স্ক্যানার, এলার্ম ও ডেটাবেস সম্পূর্ণ অফলাইন।',
         sec_info: 'অ্যাপ তথ্য',
         info_ver: 'ভার্সন',
+        info_downloads: 'মোট ডাউনলোড',
         info_os: 'অ্যান্ড্রয়েড ভার্সন',
         info_lang: 'ভাষা',
         info_cat: 'ক্যাটাগরি',
@@ -2007,6 +2015,9 @@
       });
       if (typeof renderRatings === 'function') {
         renderRatings();
+      }
+      if (typeof renderDownloadCount === 'function') {
+        renderDownloadCount();
       }
       if (typeof updateStarLabel === 'function') {
         updateStarLabel(selectedRating);
@@ -2120,7 +2131,7 @@
     // =========================================================
     // Live Global Ratings & Reviews via Google Sheets Apps Script
     // =========================================================
-    // 
+    // 👇 এখানে আপনার Google Apps Script Web App URL টি পেস্ট করুন:
     const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyu3PabagGfeZ5-l3t-hMkZzgQj0XsGWss8I9_IgF-JPVL9fa5kGAE4KsUYNa9-3yDZVw/exec';
 
     const starBtns = Array.from(document.querySelectorAll('.star-btn'));
@@ -2411,6 +2422,73 @@
       }
     });
 
+    // =========================================================
+    // Live APK Download Counter (via GitHub Releases API)
+    // =========================================================
+    const GITHUB_RELEASES_API = 'https://api.github.com/repos/mahircce/ExamPulse/releases';
+    let totalDownloads = null;
+
+    function toBengaliDigits(str) {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(str).replace(/\d/g, (d) => bnDigits[Number(d)]);
+    }
+
+    function formatDownloadCount(count, compact) {
+      if (count === null || Number.isNaN(count)) return '—';
+      let formatted;
+      if (compact && count >= 1000000) {
+        formatted = (count / 1000000).toFixed(1).replace(/\.0$/, '') + 'M+';
+      } else if (compact && count >= 1000) {
+        formatted = (count / 1000).toFixed(1).replace(/\.0$/, '') + 'K+';
+      } else {
+        formatted = count.toLocaleString('en-US');
+      }
+      return currentLang === 'bn' ? toBengaliDigits(formatted) : formatted;
+    }
+
+    function renderDownloadCount() {
+      const heroEl = document.getElementById('heroDownloadCount');
+      const infoEl = document.getElementById('infoDownloadCount');
+      if (heroEl) heroEl.textContent = formatDownloadCount(totalDownloads, true);
+      if (infoEl) infoEl.textContent = formatDownloadCount(totalDownloads, false);
+    }
+
+    async function fetchDownloadCount() {
+      try {
+        const res = await fetch(GITHUB_RELEASES_API, {
+          headers: { Accept: 'application/vnd.github+json' }
+        });
+        if (!res.ok) return;
+        const releases = await res.json();
+        if (!Array.isArray(releases)) return;
+        let sum = 0;
+        releases.forEach((rel) => {
+          if (Array.isArray(rel.assets)) {
+            rel.assets.forEach((asset) => {
+              if (typeof asset.download_count === 'number') {
+                sum += asset.download_count;
+              }
+            });
+          }
+        });
+        totalDownloads = sum;
+        renderDownloadCount();
+      } catch (_) {
+        // Fallback quietly if offline or rate-limited
+      }
+    }
+
+    // Optimistically bump counter when user starts downloading APK
+    document.querySelectorAll('a[download]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (typeof totalDownloads === 'number') {
+          totalDownloads += 1;
+          renderDownloadCount();
+        }
+      });
+    });
+
+    fetchDownloadCount();
     fetchSheetReviews();
   </script>
 </body>
