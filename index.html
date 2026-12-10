@@ -812,12 +812,17 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(5, 8, 14, 0.9);
-      backdrop-filter: blur(10px);
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background: rgba(5, 8, 14, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      overscroll-behavior: contain;
     }
 
     .lightbox.open {
@@ -830,58 +835,129 @@
       to { opacity: 1; }
     }
 
-    .lightbox-inner {
-      position: relative;
-      max-width: 420px;
+    .lightbox-shell {
       width: 100%;
-      text-align: center;
+      max-width: 620px;
+      height: 100%;
+      max-height: 100%;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 48px;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-areas:
+        "top top top"
+        "prev media next"
+        "caption caption caption";
+      align-items: center;
+      justify-items: center;
+      gap: 14px 16px;
+    }
+
+    .lightbox-topbar {
+      grid-area: top;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .lightbox-counter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    .lightbox-inner {
+      grid-area: media;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .lightbox-inner img {
-      max-height: 80vh;
+      display: block;
+      max-height: calc(100vh - 168px);
+      max-height: calc(100dvh - 168px);
       max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       border-radius: 20px;
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .lightbox-caption {
-      margin-top: 12px;
+      grid-area: caption;
       color: #e2e8f0;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      line-height: 1.4;
+      text-align: center;
+      padding: 0 6px;
+      z-index: 20;
     }
 
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
-      color: #ffffff;
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
-
+    .lightbox-close,
     .lightbox-nav {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
+      position: relative;
+      z-index: 20;
       width: 44px;
       height: 44px;
+      padding: 0;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.88);
       color: #ffffff;
-      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
       cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .lightbox-prev { left: 16px; }
-    .lightbox-next { right: 16px; }
+    .lightbox-close:hover,
+    .lightbox-nav:hover {
+      background: rgba(30, 41, 59, 0.96);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    .lightbox-close:active,
+    .lightbox-nav:active {
+      transform: scale(0.94);
+    }
+
+    .lightbox-close svg,
+    .lightbox-nav svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .lightbox-prev { grid-area: prev; }
+    .lightbox-next { grid-area: next; }
 
     /* Toast */
     .toast {
@@ -1304,6 +1380,25 @@
       }
       .shot-card {
         flex: 0 0 205px;
+      }
+      .lightbox {
+        padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      }
+      .lightbox-shell {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+          "top top top"
+          "media media media"
+          "prev caption next";
+        gap: 12px 10px;
+      }
+      .lightbox-inner img {
+        border-radius: 16px;
+      }
+      .lightbox-caption {
+        font-size: 0.85rem;
+        padding: 0 4px;
       }
     }
   </style>
@@ -1780,13 +1875,31 @@
 
   <!-- Fullscreen Screenshot Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot Preview">
-    <button class="lightbox-close" id="lbClose" type="button" aria-label="Close">×</button>
-    <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
-    <div class="lightbox-inner">
-      <img id="lbImg" src="" alt="Screenshot preview" />
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-counter" id="lbCounter">1 / 4</span>
+        <button class="lightbox-close" id="lbClose" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <button class="lightbox-nav lightbox-prev" id="lbPrev" type="button" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="lightbox-inner">
+        <img id="lbImg" src="" alt="Screenshot preview" />
+      </div>
+      <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
       <div class="lightbox-caption" id="lbCaption"></div>
     </div>
-    <button class="lightbox-nav lightbox-next" id="lbNext" type="button" aria-label="Next">›</button>
   </div>
 
   <!-- Toast Notification -->
@@ -2086,6 +2199,7 @@
     const lightbox = document.getElementById('lightbox');
     const lbImg = document.getElementById('lbImg');
     const lbCaption = document.getElementById('lbCaption');
+    const lbCounter = document.getElementById('lbCounter');
     let activeShot = 0;
 
     function openLightbox(index) {
@@ -2096,6 +2210,10 @@
       const sub = card.querySelector('span').textContent;
       lbImg.src = img.currentSrc || img.src;
       lbCaption.textContent = `${title} — ${sub}`;
+      if (lbCounter) {
+        const counterText = `${activeShot + 1} / ${shotCards.length}`;
+        lbCounter.textContent = currentLang === 'bn' ? toBengaliDigits(counterText) : counterText;
+      }
       lightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -2119,8 +2237,32 @@
     document.getElementById('lbPrev').addEventListener('click', () => openLightbox(activeShot - 1));
     document.getElementById('lbNext').addEventListener('click', () => openLightbox(activeShot + 1));
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
+      if (
+        e.target === lightbox ||
+        e.target.classList.contains('lightbox-shell') ||
+        e.target.classList.contains('lightbox-inner')
+      ) {
+        closeLightbox();
+      }
     });
+
+    let lbTouchStartX = 0;
+    let lbTouchStartY = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      lbTouchStartX = e.touches[0].clientX;
+      lbTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      const dy = e.changedTouches[0].clientY - lbTouchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        openLightbox(activeShot + (dx < 0 ? 1 : -1));
+      }
+    }, { passive: true });
+
     document.addEventListener('keydown', (e) => {
       if (!lightbox.classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
