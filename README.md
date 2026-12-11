@@ -30,7 +30,7 @@
   <a href="#-whats-new-in-v110">What's New</a> •
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-features">Features</a> •
-  <a href="#how-it-works">How It Works</a> •
+  <a href="#-how-it-works">How It Works</a> •
   <a href="#-tech-stack">Tech Stack</a> •
   <a href="#-developer">Developer</a>
 </p>
