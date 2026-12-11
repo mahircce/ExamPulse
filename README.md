@@ -4,12 +4,12 @@
 
 # ExamPulse
 
-**100% Offline Exam Routine Manager, Night-Before Reminder & Exam-Morning Alarm**  
-*পরীক্ষার রুটিন ম্যানেজার — আগের রাতে নোটিফিকেশন এবং পরীক্ষার দিন সকালে এলার্ম (সম্পূর্ণ অফলাইন)*
+**Offline-First Exam Routine Manager, Home Screen Countdown Widget, Night-Before Reminder & Exam-Morning Alarm**  
+*পরীক্ষার রুটিন ম্যানেজার — হোম স্ক্রিন কাউন্টডাউন উইজেট, আগের রাতে নোটিফিকেশন এবং পরীক্ষার দিন সকালে এলার্ম*
 
 <p>
   <a href="https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk">
-    <img src="https://img.shields.io/badge/Download-Latest%20APK-2EA043?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
+    <img src="https://img.shields.io/badge/Download-v1.1.0%20APK-2EA043?style=for-the-badge&logo=android&logoColor=white" alt="Download v1.1.0 APK" />
   </a>
   <a href="https://github.com/mahircce/ExamPulse/releases">
     <img src="https://img.shields.io/github/v/release/mahircce/ExamPulse?style=for-the-badge&color=6750A4&label=Version" alt="Latest Release" />
@@ -19,18 +19,19 @@
 <p>
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android" />
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin & Jetpack Compose" />
-  <img src="https://img.shields.io/badge/Mode-100%25%20Offline-0F766E?style=flat-square" alt="100% Offline" />
+  <img src="https://img.shields.io/badge/Core-100%25%20Offline-0F766E?style=flat-square" alt="Offline-First" />
+  <img src="https://img.shields.io/badge/Widget-Auto%20Countdown-2563EB?style=flat-square" alt="Home Screen Countdown Widget" />
   <img src="https://img.shields.io/badge/Language-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%7C%20English-F59E0B?style=flat-square" alt="Bilingual Bangla and English" />
   <img src="https://img.shields.io/badge/OCR-ML%20Kit%20On--Device-4285F4?style=flat-square" alt="Offline ML Kit OCR" />
 </p>
 
 <p>
   <a href="#-download--install">Download APK</a> •
+  <a href="#-whats-new-in-v110">What's New</a> •
   <a href="#-screenshots">Screenshots</a> •
   <a href="#-features">Features</a> •
-  <a href="#-how-it-works">How It Works</a> •
+  <a href="#how-it-works">How It Works</a> •
   <a href="#-tech-stack">Tech Stack</a> •
-  <a href="#-build-from-source">Build</a> •
   <a href="#-developer">Developer</a>
 </p>
 
@@ -40,32 +41,40 @@
 
 ## 📥 Download & Install
 
-> **Latest Android APK:**  
-> 👉 [**Download ExamPulse APK from GitHub Releases**](https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk)
+> **Latest Android APK (v1.1.0):**  
+> 👉 [**Direct Download `ExamPulse.v1.1.0.apk`**](https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk) • [**All Releases**](https://github.com/mahircce/ExamPulse/releases)
 
 ### How Users Download & Install ExamPulse
 
 <details open>
-<summary><b>🇬🇧 Installation Steps (English)</b></summary>
+<summary><b>🇬🇧 Installation & Update Steps (English)</b></summary>
 
-1. Open the [**Latest Release**](https://github.com/mahircce/ExamPulse/releases/) page on your Android phone.
-2. Scroll down to the **Assets** section and tap the **`ExamPulse-v1.0.0.apk`** (or latest `.apk`) file to download it.
-3. Once downloaded, tap the `.apk` file from your notifications or **Downloads** folder.
-4. If Android prompts *"Install unknown apps"*, tap **Settings → Allow from this source**, then go back and tap **Install**.
-5. Open **ExamPulse**, grant **Notification** and **Exact Alarm** permissions when prompted, and add your exam routine!
+1. Tap [**Direct Download `ExamPulse.v1.1.0.apk`**](https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk) on your Android phone.
+2. Once downloaded, tap the `.apk` file from your notifications or **Downloads** folder.
+3. If Android prompts *"Install unknown apps"*, tap **Settings → Allow from this source**, then go back and tap **Install** *(existing v1.0.0 users update seamlessly without losing saved exams)*.
+4. Open **ExamPulse**, grant **Notification** and **Exact Alarm** permissions, and add your exam routine!
+5. *(Optional)* Go to **Settings → Add Widget to Home Screen** to pin the live Next Exam Countdown widget.
 
 </details>
 
 <details>
 <summary><b>🇧🇩 কীভাবে ডাউনলোড ও ইনস্টল করবেন (বাংলা নির্দেশিকা)</b></summary>
 
-1. আপনার অ্যান্ড্রয়েড ফোন থেকে উপরের [**Download Latest APK**](https://github.com/mahircce/ExamPulse/releases/latest) বাটনে ট্যাপ করুন।
-2. রিলিজ পেজের নিচে **Assets** অংশ থেকে **`.apk`** ফাইলটিতে ট্যাপ করে ডাউনলোড করুন।
-3. ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন।
-4. প্রথমবার ইনস্টল করার সময় **"Install unknown apps"** পারমিশন চাইলে **Settings** থেকে অনুমতি দিয়ে **Install** বাটনে ট্যাপ করুন।
-5. অ্যাপটি ওপেন করে **Notification** এবং **Alarm** পারমিশন দিয়ে আপনার পরীক্ষার রুটিন যুক্ত করুন!
+1. আপনার অ্যান্ড্রয়েড ফোন থেকে উপরের [**Direct Download `ExamPulse.v1.1.0.apk`**](https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk) লিংকে ট্যাপ করুন।
+2. ডাউনলোড শেষ হলে ফাইলটিতে ট্যাপ করুন।
+3. প্রথমবার ইনস্টল করার সময় **"Install unknown apps"** পারমিশন চাইলে **Settings** থেকে অনুমতি দিয়ে **Install** বাটনে ট্যাপ করুন *(আগের v1.0.0 ইউজারদের সেভ করা রুটিন না মুছেই সরাসরি আপডেট হয়ে যাবে)*।
+4. অ্যাপটি ওপেন করে **Notification** এবং **Alarm** পারমিশন দিয়ে আপনার পরীক্ষার রুটিন যুক্ত করুন!
+5. হোম স্ক্রিনে কাউন্টডাউন দেখতে **Settings → হোম স্ক্রিনে উইজেট যোগ করুন** ট্যাপ করুন।
 
 </details>
+
+---
+
+## 🆕 What's New in v1.1.0
+
+- **Next Exam Countdown Home Screen Widget** — Displays your upcoming exam subject, date, time, room, and live countdown right on your home screen. Automatically switches to the next exam the moment an exam's date & time pass, shows an *"Up next"* preview in the footer, and syncs instantly in বাংলা / English.
+- **One-Tap Widget Pinning** — Add the countdown widget directly from **Settings → Add Widget to Home Screen** (or from your launcher's Widgets menu).
+- **In-App Update Checker** — Automatically checks GitHub Releases when online and notifies you whenever a newer version is available, plus a manual **Check for Updates** button in Settings. Core features remain 100% offline.
 
 ---
 
@@ -78,10 +87,10 @@
 | <img src="public/assets/ss/screenshot_2_e7ad5c76.png" alt="ExamPulse Home Screen" width="260" /> | <img src="public/assets/ss/screenshot_4_1d579d05.png" alt="ExamPulse Upload & OCR Screen" width="260" /> |
 | *Next exam countdown hero card, filters (Upcoming / All / Done), and quick schedule actions* | *Scan routine photos offline with ML Kit OCR, import CSV/TXT files, or paste routine text* |
 
-| Add / Edit Exam Details | Alarms, Sound & Language Settings |
+| Add / Edit Exam Details | Alarms, Widget & Language Settings |
 | :---: | :---: |
 | <img src="public/assets/ss/screenshot_3_3e2a2e69.png" alt="ExamPulse Add and Edit Exam Sheet" width="260" /> | <img src="public/assets/ss/screenshot_1_f105ef40.png" alt="ExamPulse Alarms and Settings Screen" width="260" /> |
-| *Customize subject, course code, room, checklist notes, night-before & morning alarm times* | *Switch Bangla/English instantly, pick system ringtone or MP3 audio, vibration & snooze* |
+| *Customize subject, course code, room, checklist notes, night-before & morning alarm times* | *Switch Bangla/English instantly, pick system ringtone or MP3 audio, add home widget & check updates* |
 
 </div>
 
@@ -89,7 +98,9 @@
 
 ## ✨ Features
 
-- **100% Offline Architecture** — Works with zero internet connection. All exam routines, notifications, alarms, and routine photos stay safely on your device.
+- **Home Screen Countdown Widget (Auto-Rollover)** — Resizable home screen widget showing your next exam countdown. Automatically advances to the following exam as soon as the current exam's date and time pass, and restores after device reboot.
+- **Offline-First Core Architecture** — All exam routines, photo OCR scanning, notifications, alarms, widgets, and routine photos work 100% offline and stay safely on your device.
+- **In-App Update Notifications** — Silently checks GitHub Releases for newer app versions when connected to the internet so you never miss future updates (zero impact when offline).
 - **Night-Before Reminder Notification** — Automatically sends a full, untruncated heads-up notification the night before each exam (default `9:00 PM`, customizable globally or per exam).
 - **In-App Unread Notifications Inbox** — Every triggered reminder is saved inside the app with an unread badge counter and a full pop-up viewer so you never miss any detail.
 - **Exam-Morning Full-Screen Alarm** — Wakes you up on exam morning (default `6:30 AM`) even over the lock screen with **Dismiss** and **Snooze (5 / 10 / 15 min)** controls.
@@ -99,20 +110,21 @@
   2. **CSV / TXT File Import** — Import routine spreadsheets or text files using Android's zero-permission file picker.
   3. **Paste Routine Text** — Paste schedules written in English or Bengali numerals/dates directly with live preview.
   4. **Manual Editor & Routine Photo Vault** — Add/edit subjects manually and keep zoomable copies of your official routine images offline.
-- **Bilingual UI (বাংলা + English)** — Instant in-app toggle between Bengali and English without restarting the app.
-- **Reboot-Safe Scheduling** — Alarms and night-before notifications automatically reschedule after your phone restarts.
+- **Bilingual UI (বাংলা + English)** — Instant in-app toggle between Bengali and English without restarting the app (also updates the Home Screen Widget).
+- **Reboot-Safe Scheduling** — Alarms, night-before notifications, and widget countdown updates automatically restore after your phone restarts.
 
 ---
 
 ## ⚙️ How It Works
 
 <details>
-<summary><b>🔔 Click to explore the Two-Stage Offline Alert Pipeline</b></summary>
+<summary><b>🔔 Click to explore the Two-Stage Alert & Widget Auto-Rollover Pipeline</b></summary>
 
-1. **Schedule Creation:** When you save an exam (manually, via Photo OCR, CSV/TXT, or text paste), ExamPulse stores it in the local **Room** database and schedules two exact alarms via Android `AlarmManager`:
+1. **Schedule Creation:** When you save an exam (manually, via Photo OCR, CSV/TXT, or text paste), ExamPulse stores it in the local **Room** database, updates the **Home Screen Widget**, and schedules exact alarms via Android `AlarmManager`:
    - **Stage 1 — Night Before:** Fires at your chosen evening time (e.g., `9:00 PM`) with a `BigTextStyle` full notification and logs it to the in-app **Unread Notifications Inbox**.
-   - **Stage 2 — Exam Morning:** Launches `AlarmService` (foreground service) and `AlarmRingActivity` over the lock screen, playing your selected ringtone/MP3 with optional vibration until you tap **Dismiss** or **Snooze**.
-2. **Device Reboot Recovery:** `BootCompletedReceiver` listens for `BOOT_COMPLETED` and `TIMEZONE_CHANGED` to restore all upcoming alerts automatically.
+   - **Stage 2 — Exam Morning:** Launches `MorningAlarmService` (foreground service) and `AlarmRingActivity` over the lock screen, playing your selected ringtone/MP3 with optional vibration until you tap **Dismiss** or **Snooze**.
+   - **Home Screen Widget Auto-Advance:** `NextExamWidgetUpdater` schedules lightweight boundary refreshes (at midnight for day countdowns, hourly/minute ticks on exam day, and right after exam start time) to flip immediately to the next upcoming exam.
+2. **Device Reboot Recovery:** `BootCompletedReceiver` listens for `BOOT_COMPLETED`, `DATE_CHANGED`, `TIME_SET`, and `TIMEZONE_CHANGED` to restore all upcoming alerts and widget schedules automatically.
 
 </details>
 
@@ -140,13 +152,14 @@ Physics 101 - 18 May 2026 - 10:00 AM - Hall A
 | Permission | Why It Is Used |
 | :--- | :--- |
 | `POST_NOTIFICATIONS` | Show night-before reminders and active alarm controls (Android 13+). |
-| `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` | Trigger exam alarms at the exact minute, even in Doze mode. |
+| `SCHEDULE_EXACT_ALARM` | Trigger exam alarms and widget rollover at the exact minute, even in Doze mode. |
 | `VIBRATE` | Vibrate alongside the exam-morning alarm when enabled. |
 | `FOREGROUND_SERVICE` / `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Keep alarm audio playing reliably until dismissed or snoozed. |
 | `USE_FULL_SCREEN_INTENT` / `WAKE_LOCK` | Wake the screen and display the exam alarm on the lock screen. |
-| `RECEIVE_BOOT_COMPLETED` | Automatically restore scheduled exam reminders after phone reboot. |
+| `RECEIVE_BOOT_COMPLETED` | Automatically restore scheduled exam reminders and widgets after phone reboot. |
+| `INTERNET` | Used **only** to check GitHub Releases for newer app versions. Zero analytics, zero ads, and zero personal data ever leaves your device. |
 
-*No `INTERNET`, no `READ_MEDIA_IMAGES`, and no tracking SDKs — media & file selection uses Android's zero-permission Photo Picker and Storage Access Framework.*
+*No `READ_MEDIA_IMAGES`, no tracking SDKs, and no account required — media & file selection uses Android's zero-permission Photo Picker and Storage Access Framework.*
 
 </details>
 
@@ -158,11 +171,13 @@ Physics 101 - 18 May 2026 - 10:00 AM - Hall A
 | :--- | :--- |
 | **Language** | Kotlin |
 | **UI Framework** | Jetpack Compose + Material Design 3 |
+| **Home Screen Widget** | Android `AppWidgetProvider` + `RemoteViews` + `AlarmManager` Auto-Rollover |
 | **Architecture** | MVVM + Unidirectional StateFlow |
 | **Local Database** | Room (Exams, Saved Routine Photos, Unread Notification Logs) |
 | **Preferences** | Jetpack DataStore (Language, Default Times, Sound URI, Vibration, Snooze) |
 | **On-Device OCR** | Google ML Kit Text Recognition (`text-recognition:16.0.1`) |
 | **Image Loading** | Coil Compose |
+| **Update Checker** | GitHub Releases REST API via `HttpURLConnection` (Zero extra dependencies) |
 | **Scheduling & Audio** | `AlarmManager`, `BroadcastReceiver`, Foreground `Service`, `MediaPlayer`, `Vibrator` |
 
 ---
