@@ -8,7 +8,7 @@
 *পরীক্ষার রুটিন ম্যানেজার — আগের রাতে নোটিফিকেশন এবং পরীক্ষার দিন সকালে এলার্ম (সম্পূর্ণ অফলাইন)*
 
 <p>
-  <a href="https://github.com/mahircce/ExamPulse/releases/download/v1.0.0/ExamPulse.v1.0.0.apk">
+  <a href="https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk">
     <img src="https://img.shields.io/badge/Download-Latest%20APK-2EA043?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK" />
   </a>
   <a href="https://github.com/mahircce/ExamPulse/releases">
@@ -41,14 +41,14 @@
 ## 📥 Download & Install
 
 > **Latest Android APK:**  
-> 👉 [**Download ExamPulse APK from GitHub Releases**](https://github.com/mahircce/ExamPulse/releases/download/v1.0.0/ExamPulse.v1.0.0.apk)
+> 👉 [**Download ExamPulse APK from GitHub Releases**](https://github.com/mahircce/ExamPulse/releases/download/v1.1.0/ExamPulse.v1.1.0.apk)
 
 ### How Users Download & Install ExamPulse
 
 <details open>
 <summary><b>🇬🇧 Installation Steps (English)</b></summary>
 
-1. Open the [**Latest Release**](https://github.com/mahircce/ExamPulse/releases/tag/v1.0.0) page on your Android phone.
+1. Open the [**Latest Release**](https://github.com/mahircce/ExamPulse/releases/) page on your Android phone.
 2. Scroll down to the **Assets** section and tap the **`ExamPulse-v1.0.0.apk`** (or latest `.apk`) file to download it.
 3. Once downloaded, tap the `.apk` file from your notifications or **Downloads** folder.
 4. If Android prompts *"Install unknown apps"*, tap **Settings → Allow from this source**, then go back and tap **Install**.
